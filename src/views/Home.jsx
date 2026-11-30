@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ButtonLink, ConsultCta, Container, Eyebrow, H2, Ico, IconTile, PaperCard, Section, SectionHead } from '../components/ui';
 import { WHY_US } from '../data/content';
+import VantaBg from '../components/motion/VantaBg';
 import { IJEPA } from '../data/site';
 
 const WHAT_WE_DO = [
@@ -30,23 +31,25 @@ const Home = ({ settings, upcoming }) => {
   return (
     <div>
       {/* Hero */}
-      <section className="border-b border-border bg-primary text-primary-foreground">
-        <div className="hero-grid-bg">
-          <Container className="grid items-center gap-10 py-16 lg:grid-cols-[1.15fr_1fr] lg:py-24">
+      <section data-hero className="relative overflow-hidden border-b border-border bg-primary text-primary-foreground">
+        <VantaBg variant="home" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/30 to-transparent" />
+        <div className="hero-grid-bg relative">
+          <Container className="grid items-center gap-10 py-16 lg:grid-cols-[1.15fr_1fr] lg:py-28">
             <div>
-              <Eyebrow tone="accent">Training · Internship · Research · Patents</Eyebrow>
+              <div data-hero-item><Eyebrow tone="accent">Training · Internship · Research · Patents</Eyebrow></div>
               <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
                 Learn industry skills. Publish quality research. <span className="text-accent">Protect your innovation.</span>
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed opacity-85">
+              <p data-hero-item className="mt-5 max-w-xl text-base leading-relaxed opacity-85">
                 Job-oriented software training, certified paid internships, and end-to-end research publication and patent support, all under one roof in Pune.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div data-hero-item className="mt-8 flex flex-wrap gap-3">
                 <ButtonLink href="/training" variant="accent">Explore courses</ButtonLink>
                 <ButtonLink href="/research" variant="outline-light">Research services</ButtonLink>
               </div>
               {(contact.email || contact.phoneDisplay) && (
-                <p className="mt-6 text-sm opacity-70">
+                <p data-hero-item className="mt-6 text-sm opacity-70">
                   Questions?{' '}
                   {contact.email && <a href={`mailto:${contact.email}`} className="underline underline-offset-2">{contact.email}</a>}
                   {contact.email && contact.phoneDisplay && ' · '}
@@ -54,7 +57,7 @@ const Home = ({ settings, upcoming }) => {
                 </p>
               )}
             </div>
-            <div className="rounded-xl border border-primary-foreground/15 bg-primary-foreground/5 p-6 backdrop-blur-sm">
+            <div data-hero-pop className="rounded-xl border border-primary-foreground/15 bg-primary/40 p-6 shadow-2xl backdrop-blur-md">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] opacity-70">What we do</p>
               <ul className="mt-4 divide-y divide-primary-foreground/10">
                 {WHAT_WE_DO.map((w, i) => (
@@ -80,7 +83,7 @@ const Home = ({ settings, upcoming }) => {
           <Container className="grid grid-cols-2 gap-6 py-10 md:grid-cols-4">
             {shownStats.map((s) => (
               <div key={s.label} className="text-center">
-                <p className="font-display text-4xl font-semibold tracking-tight text-primary">{s.value}</p>
+                <p data-count className="font-display text-4xl font-semibold tracking-tight text-primary">{s.value}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{s.label}</p>
               </div>
             ))}

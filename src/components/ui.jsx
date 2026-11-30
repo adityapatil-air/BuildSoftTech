@@ -6,6 +6,7 @@ import {
   MapPin, Monitor, PenLine, Phone, Presentation, School, ShieldCheck, Sparkles, Target, Terminal, Users, Zap,
 } from 'lucide-react';
 import { cn } from '../lib/utils';
+import VantaBg from './motion/VantaBg';
 
 // Shared building blocks for the public pages, in the editorial style of the Lovable design.
 
@@ -104,19 +105,21 @@ export const TextLink = ({ href, children, className }) =>
 
 // Navy hero with the faint grid, used at the top of every inner page.
 export const PageHero = ({ eyebrow, title, intro, actions, children, crumbs }) => (
-  <section className="border-b border-border bg-primary text-primary-foreground">
-    <div className="hero-grid-bg">
+  <section data-hero className="relative overflow-hidden border-b border-border bg-primary text-primary-foreground">
+    <VantaBg variant="page" />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/50 to-transparent" />
+    <div className="hero-grid-bg relative">
       <Container className="py-16 lg:py-20">
         {crumbs && (
-          <p className="mb-4 text-xs opacity-60">
+          <p data-hero-item className="mb-4 text-xs opacity-60">
             <Link href="/" className="hover:underline">Home</Link>
             {crumbs.map((c) => <React.Fragment key={c.label}> / {c.href ? <Link href={c.href} className="hover:underline">{c.label}</Link> : c.label}</React.Fragment>)}
           </p>
         )}
-        {eyebrow && <Eyebrow tone="accent">{eyebrow}</Eyebrow>}
+        {eyebrow && <div data-hero-item><Eyebrow tone="accent">{eyebrow}</Eyebrow></div>}
         <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">{title}</h1>
-        {intro && <p className="mt-5 max-w-2xl text-base leading-relaxed opacity-85">{intro}</p>}
-        {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
+        {intro && <p data-hero-item className="mt-5 max-w-2xl text-base leading-relaxed opacity-85">{intro}</p>}
+        {actions && <div data-hero-item className="mt-8 flex flex-wrap gap-3">{actions}</div>}
         {children}
       </Container>
     </div>

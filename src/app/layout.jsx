@@ -2,6 +2,8 @@ import { Fraunces, Work_Sans } from 'next/font/google';
 import './globals.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import SmoothScroll from '../components/motion/SmoothScroll';
+import Animations from '../components/motion/Animations';
 import { getSettings } from '../lib/store';
 import { getSession } from '../lib/session';
 
@@ -43,6 +45,8 @@ export default async function RootLayout({ children }) {
           />
           <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
           <Footer contact={contact} social={social} />
+          <SmoothScroll />
+          <Animations />
         </div>
       </body>
     </html>
