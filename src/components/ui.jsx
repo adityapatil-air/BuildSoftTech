@@ -1,11 +1,12 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   Award, BarChart3, Blocks, BookMarked, BookOpen, Brain, Briefcase, Building2, CalendarDays, Check, ChevronDown, Clock, Cloud, Code2,
   Database, FileSearch, FlaskConical, Globe, GraduationCap, Heart, Infinity as InfinityIcon, Laptop, Lightbulb, Lock, Mail,
   MapPin, Monitor, PenLine, Phone, Presentation, School, ShieldCheck, Sparkles, Target, Terminal, Users, Zap,
 } from 'lucide-react';
-import { cn } from '../lib/utils';
+import { cn, safeUrl } from '../lib/utils';
 import VantaBg from './motion/VantaBg';
 
 // Shared building blocks for the public pages, in the editorial style of the Lovable design.
@@ -56,7 +57,7 @@ export const Amount = ({ fee, suffix }) => (
 );
 
 export const waLink = (number, text) => {
-  const digits = String(number || '').replace(/D/g, '');
+  const digits = String(number || '').replace(/\D/g, '');
   if (!digits) return '';
   return `https://wa.me/${digits}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 };
@@ -103,13 +104,32 @@ export const TextLink = ({ href, children, className }) =>
     ? <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className={cn('text-primary hover:underline', className)}>{children}</a>
     : <Link href={href} className={cn('text-primary hover:underline', className)}>{children}</Link>;
 
-// Navy hero with the faint grid, used at the top of every inner page.
-export const PageHero = ({ eyebrow, title, intro, actions, children, crumbs }) => (
+// Photo that fills its rounded frame. className sets the shape, e.g. aspect-[4/3].
+export const Photo = ({ src, alt = '', className, sizes = '(min-width: 1024px) 50vw, 100vw', priority }) => (
+  <div className={cn('relative overflow-hidden rounded-xl bg-secondary', className)}>
+    <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+  </div>
+);
+
+// Hero photo on the right: thin saffron outline behind, optional small second photo.
+export const HeroPhoto = ({ src, alt, inset, insetAlt = '' }) => (
+  <div data-hero-pop className={cn('relative mx-auto w-full max-w-xl lg:max-w-none', inset && 'sm:pb-10 sm:pl-10')}>
+    <div className="relative">
+      <span aria-hidden="true" className="absolute -right-3 -top-3 hidden h-full w-full rounded-2xl border border-accent/70 sm:block" />
+      <Photo src={src} alt={alt} priority className="aspect-[4/3] rounded-2xl shadow-2xl" />
+    </div>
+    {inset && <Photo src={inset} alt={insetAlt} sizes="180px" priority className="absolute bottom-0 left-0 hidden h-36 w-36 rounded-xl border-4 border-primary shadow-xl sm:block lg:h-44 lg:w-44" />}
+  </div>
+);
+
+// Navy hero with the faint grid, used at the top of every inner page. image = { src, alt }.
+export const PageHero = ({ eyebrow, title, intro, actions, children, crumbs, image }) => (
   <section data-hero className="relative overflow-hidden border-b border-border bg-primary text-primary-foreground">
     <VantaBg variant="page" />
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/50 to-transparent" />
     <div className="hero-grid-bg relative">
-      <Container className="py-16 lg:py-20">
+      <Container className={cn('py-16 lg:py-20', image && 'grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14')}>
+        <div>
         {crumbs && (
           <p data-hero-item className="mb-4 text-xs opacity-60">
             <Link href="/" className="hover:underline">Home</Link>
@@ -121,6 +141,8 @@ export const PageHero = ({ eyebrow, title, intro, actions, children, crumbs }) =
         {intro && <p data-hero-item className="mt-5 max-w-2xl text-base leading-relaxed opacity-85">{intro}</p>}
         {actions && <div data-hero-item className="mt-8 flex flex-wrap gap-3">{actions}</div>}
         {children}
+        </div>
+        {image && <HeroPhoto {...image} />}
       </Container>
     </div>
   </section>
@@ -276,7 +298,7 @@ export const Table = ({ head, rows, minWidth = 640 }) => (
 );
 
 // Standard closing band: free consultation + WhatsApp (when set in admin) or phone.
-export const ConsultCta = ({ contact, title = 'Ready to start your journey?', text = 'Book a free 20-minute counselling session for training, internship or research guidance.' }) => {
+export const ConsultCta = ({ contact, title = 'Take the next step towards your career and research goals!', text = 'Talk to us about training, internships, research, patents or books. The first consultation is free.' }) => {
   const wa = waLink(contact?.whatsapp);
   return (
     <CtaBand
@@ -295,11 +317,12 @@ export const ConsultCta = ({ contact, title = 'Ready to start your journey?', te
 };
 
 // Colourful course card (client request): coloured header with icon and duration.
-export const CourseCard = ({ course, color, icon, href }) => {
+export const CourseCard = ({ course, color, icon, href, photo }) => {
   const tags = (course.tags || []).map((t) => String(t).trim()).filter(Boolean);
   const fee = String(course.fee || '').trim();
   return (
     <article className="course-card" style={{ '--c': color }}>
+      {photo && <Photo src={photo} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="aspect-video rounded-none" />}
       <div className="course-top">
         <div className="row"><Ico name={icon} size={26} />{course.duration && <span className="meta">{course.duration}</span>}</div>
         <h3>{course.title}</h3>
@@ -307,26 +330,18 @@ export const CourseCard = ({ course, color, icon, href }) => {
       <div className="course-body">
         {course.summary && <p>{course.summary}</p>}
         {tags.length > 0 && <div className="course-tags">{tags.map((t) => <span key={t}>{t}</span>)}</div>}
+        {(course.admission || safeUrl(course.syllabusUrl)) && (
+          <p className="flex flex-wrap justify-between gap-2">
+            {course.admission && <span>{course.admission}</span>}
+            {safeUrl(course.syllabusUrl) && <a href={safeUrl(course.syllabusUrl)} target="_blank" rel="noreferrer" className="font-semibold text-primary underline underline-offset-2">Download syllabus</a>}
+          </p>
+        )}
         <div className="course-foot">
           {fee ? <span className="price">{fee}</span> : <span className="price muted">Fee on request</span>}
-          <a href={href}>Enroll</a>
+          <Link href={href} aria-label={`Enrol in ${course.title}`}>Enrol now</Link>
         </div>
       </div>
     </article>
-  );
-};
-
-// Compact call / email / WhatsApp links for a table row ("Enquire about X").
-export const EnquireLinks = ({ contact, about }) => {
-  const c = contact || {};
-  const wa = waLink(c.whatsapp, `Hello, I am interested in "${about}".`);
-  const cls = 'inline-flex items-center rounded-md border border-border bg-card px-2.5 py-1 text-xs font-semibold text-foreground hover:bg-secondary';
-  return (
-    <div className="flex flex-wrap gap-1.5">
-      {c.phoneLink && <a href={`tel:${c.phoneLink}`} className={cls}>Call</a>}
-      {c.email && <a href={`mailto:${c.email}?subject=${encodeURIComponent(`Enquiry: ${about}`)}`} className={cls}>Email</a>}
-      {wa && <a href={wa} target="_blank" rel="noreferrer" className={cls}>WhatsApp</a>}
-    </div>
   );
 };
 

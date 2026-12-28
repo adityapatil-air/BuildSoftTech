@@ -290,6 +290,8 @@
 .course-foot a:hover { background: var(--c); color: #fff; }
 
 /* enquiry forms */
+.form-consent { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 16px; font-size: 13px; line-height: 1.55; color: var(--color-muted-foreground); }
+.form-consent input { margin-top: 3px; accent-color: var(--color-primary); }
 .form-msg { margin-top: 14px; padding: 12px 14px; border-radius: calc(var(--radius) - 2px); font-size: 14px; font-weight: 500; }
 .form-msg.ok { background: oklch(0.97 0.03 152); color: var(--color-success); border: 1px solid oklch(0.86 0.07 152); }
 .form-msg.error { background: oklch(0.97 0.02 27); color: var(--color-destructive); border: 1px solid oklch(0.88 0.06 27); }

@@ -13,15 +13,15 @@ const workSans = Work_Sans({ subsets: ['latin'], variable: '--font-work-sans', d
 export const metadata = {
   metadataBase: new URL('https://buildsofttechin.vercel.app'),
   title: {
-    default: 'BuildSoftTech – Software Training & Research Support, Pune',
+    default: 'BuildSoftTech: Software Training, Research & Patent Support, Pune',
     template: '%s | BuildSoftTech',
   },
-  description: 'Data Science, DevOps, Python and Django training, paid internships, and journal, conference, book and patent publication support in Pune.',
+  description: 'Software training, internships, research publication assistance, patent services and academic book publishing in Pune.',
   openGraph: {
     type: 'website',
-    title: 'BuildSoftTech – Software Training & Research Support, Pune',
-    description: 'Job-oriented software training, certified internships, and research publication and patent support in Pune.',
-    images: ['/hero.jpg'],
+    title: 'BuildSoftTech: Software Training, Research & Patent Support, Pune',
+    description: 'Build skills. Advance research. Protect innovation.',
+    images: ['/images/home.jpg'],
   },
   robots: { index: true, follow: true },
 };

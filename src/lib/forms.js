@@ -1,20 +1,11 @@
 // Small, dependency-free helpers for reading and validating FormData in server actions,
 // and for rendering user-entered links safely.
 import { redirect } from 'next/navigation';
+import { safeUrl } from './utils';
+
+export { safeUrl };
 
 export const str = (fd, key, max = 5000) => String(fd.get(key) ?? '').trim().slice(0, max);
-
-// Only http(s) URLs are accepted, so a stored link can never become javascript: or data:.
-export const safeUrl = (value) => {
-  const v = String(value ?? '').trim();
-  if (!v) return '';
-  try {
-    const u = new URL(v);
-    return u.protocol === 'http:' || u.protocol === 'https:' ? u.toString() : '';
-  } catch {
-    return '';
-  }
-};
 
 export const url = (fd, key) => safeUrl(str(fd, key, 2000));
 

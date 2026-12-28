@@ -5,6 +5,8 @@ const nextConfig = {
   async redirects() {
     const to = (source, destination) => ({ source, destination, permanent: true });
     return [
+      // About was merged into the home page (client request, Dec 2026).
+      to('/about', '/#about'),
       to('/courses', '/training'),
       to('/software-classes', '/training'),
       to('/internships', '/internship'),
@@ -16,10 +18,10 @@ const nextConfig = {
       to('/services/research-collaboration', '/research#journal'),
       to('/services/research-support', '/research'),
       to('/research-areas', '/research'),
-      to('/for-faculty', '/about'),
-      to('/for-students', '/about'),
-      to('/for-research-scholars', '/about'),
-      to('/for-institutions', '/about'),
+      to('/for-faculty', '/#audience'),
+      to('/for-students', '/#audience'),
+      to('/for-research-scholars', '/#audience'),
+      to('/for-institutions', '/#audience'),
       to('/faq', '/faqs'),
       to('/privacy-policy', '/policies#privacy'),
       to('/terms', '/policies#terms'),

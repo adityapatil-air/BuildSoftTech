@@ -22,20 +22,54 @@ export const DEFAULT_SETTINGS = {
     mapQuery: '',
   },
   social: { linkedin: '', youtube: '', instagram: '', facebook: '' },
-  topbar: { pill: 'New', text: 'Weekend batches open', linkLabel: 'Enroll now', link: '/training' },
+  topbar: { pill: 'New', text: 'Weekend batches open', linkLabel: 'Enrol now', link: '/training' },
   // Counts shown under the home page hero. Replace with real numbers when available.
   stats: [
     { value: '7', label: 'Job-ready courses' },
-    { value: '8', label: 'Internship tracks' },
+    { value: '10', label: 'Internship domains' },
     { value: '45+', label: 'Day internships' },
     { value: '20+ yrs', label: 'Team experience' },
   ],
-  courses: COURSES.map((c) => ({ title: c.title, duration: c.duration, summary: c.summary, tags: c.tags, icon: c.icon, fee: '' })),
-  internshipPlans: [
-    { name: 'Basic', duration: '45 days', fee: '', features: ['Training', '1 project', 'Certificate'], featured: false },
-    { name: 'Standard', duration: '2 months', fee: '', features: ['Training', '2 projects', 'Certificate', 'LOR on merit'], featured: true },
-    { name: 'Advanced', duration: '3–6 months', fee: '', features: ['Training', 'Industry-level project', 'Certificate + LOR', 'Interview preparation'], featured: false },
+  courses: COURSES.map((c) => ({ title: c.title, duration: c.duration, summary: c.summary, tags: c.tags, icon: c.icon, fee: '', admission: '', syllabusUrl: '' })),
+  // Free demo lectures on /training. Without a video address the lecture shows as "Coming soon".
+  demoLectures: [
+    { course: 'Python', title: 'Introduction to Python', duration: '', description: 'What Python is used for, and writing your first program.', videoUrl: '' },
+    { course: 'Python', title: 'Functions and OOP', duration: '', description: 'Organise code with functions, classes and objects.', videoUrl: '' },
+    { course: 'Data Science', title: 'Introduction to Data Science', duration: '', description: 'How a data science project runs from question to result.', videoUrl: '' },
+    { course: 'Data Science', title: 'Pandas and DataFrames', duration: '', description: 'Load, clean and explore a dataset with Pandas.', videoUrl: '' },
+    { course: 'Data Engineering', title: 'Introduction to ETL', duration: '', description: 'Extract, transform and load, explained with an example.', videoUrl: '' },
+    { course: 'Data Engineering', title: 'Data Pipelines', duration: '', description: 'How data moves reliably from source to warehouse.', videoUrl: '' },
+    { course: 'Data Analytics', title: 'Introduction to Excel Analytics', duration: '', description: 'Turn a plain sheet into useful answers.', videoUrl: '' },
+    { course: 'Data Analytics', title: 'Power BI Dashboard', duration: '', description: 'Build an interactive dashboard step by step.', videoUrl: '' },
+    { course: 'DevOps', title: 'Introduction to DevOps', duration: '', description: 'What DevOps teams do and the tools they use.', videoUrl: '' },
+    { course: 'DevOps', title: 'Docker Fundamentals', duration: '', description: 'Images, containers and running your first one.', videoUrl: '' },
+    { course: 'Django', title: 'Introduction to Django', duration: '', description: 'How a Django project is put together.', videoUrl: '' },
+    { course: 'Django', title: 'Creating First Web Application', duration: '', description: 'From an empty folder to a working page.', videoUrl: '' },
+    { course: 'Generative AI', title: 'Introduction to Generative AI', duration: '', description: 'What large language models can and cannot do.', videoUrl: '' },
+    { course: 'Generative AI', title: 'Building an AI Application', duration: '', description: 'Connect a language model to a simple app.', videoUrl: '' },
   ],
+  internshipPlans: [
+    { name: 'Short-term', duration: '45 days', fee: '', features: ['Training', '1 project', 'Completion certificate'], featured: false },
+    { name: 'Standard', duration: '2 months', fee: '', features: ['Training', '2 projects', 'Completion certificate', 'Recommendation letter on merit'], featured: true },
+    { name: 'Advanced', duration: '3 months', fee: '', features: ['Training', 'Industry-level project', 'Certificate and recommendation letter on merit', 'Interview preparation'], featured: false },
+    { name: 'Extended', duration: '6 months', fee: '', features: ['Training', 'Industry-level project', 'Certificate and recommendation letter on merit', 'Interview preparation'], featured: false },
+  ],
+  // Sample projects on /internship. Add a demo link once a completed project can be shown.
+  internshipProjects: [
+    { domain: 'Data Science', title: 'Student Performance Prediction', description: 'Predict results from attendance and marks.', link: '' },
+    { domain: 'Machine Learning', title: 'Fake News Detection', description: 'Classify news articles with a text model.', link: '' },
+    { domain: 'Data Analytics', title: 'Sales Analytics Dashboard', description: 'Track sales by region, product and month.', link: '' },
+    { domain: 'Python', title: 'Library Management System', description: 'Issue, return and search books.', link: '' },
+    { domain: 'Django', title: 'Online Examination Portal', description: 'Timed tests with automatic scoring.', link: '' },
+    { domain: 'AI', title: 'AI-Based Student Assistant', description: 'Answer questions from course notes.', link: '' },
+    { domain: 'Blockchain', title: 'Certificate Verification System', description: 'Check that a certificate is genuine.', link: '' },
+    { domain: 'DevOps', title: 'Automated CI/CD Pipeline', description: 'Test and deploy an app on every change.', link: '' },
+  ],
+  // Files offered on the website, as links (Google Drive, Dropbox …). Empty = button not shown.
+  downloads: { internshipBrochure: '', sampleOfferLetter: '', sampleCertificate: '' },
+  // Only verified journals and confirmed conferences. Empty = the page invites an enquiry instead.
+  journals: [],
+  conferences: [],
   researchPackages: [
     { name: 'Editing & Formatting', includes: 'Language editing, formatting, plagiarism report', fee: '' },
     { name: 'Complete Support', includes: 'Above + journal selection, submission, revision support', fee: '' },
@@ -46,6 +80,33 @@ export const DEFAULT_SETTINGS = {
     { name: 'Complete Filing & Publication', fee: '', features: ['Complete specification', 'Filing', 'Early publication'], featured: true },
     { name: 'End-to-End Grant Support', fee: '', features: ['Everything in Complete', 'Examination request', 'FER response + hearing'], featured: false },
   ],
+  // Fee table on /patents, one column per service. Empty = "On request".
+  patentFees: [
+    { component: 'Patent search and consultation', utility: '', design: '' },
+    { component: 'Patent drafting', utility: '', design: 'Not applicable' },
+    { component: 'Documentation and drawings', utility: '', design: '' },
+    { component: 'Professional filing charges', utility: '', design: '' },
+    { component: 'Government filing fee', utility: 'At actuals', design: 'At actuals' },
+    { component: 'Additional examination / publication services', utility: 'As applicable', design: 'As applicable' },
+    { component: 'GST', utility: 'As applicable', design: 'As applicable' },
+    { component: 'Total estimated price', utility: '', design: '' },
+  ],
+  // Certificates on /patents, shown with the owner's permission. Empty = section hidden.
+  patentCertificates: [],
+  // Calls for book chapters on /books.
+  chapterCalls: [
+    {
+      title: 'Emerging Trends in Machine Learning, Data Science and Internet of Things – Part 3',
+      publication: 'Bentham Science', contribution: 'Research book chapter', fee: '₹14,000', tentative: 'May 2027',
+      deadline: 'To be announced', format: 'Publisher-prescribed template', indexing: 'Subject to publisher and Scopus evaluation',
+      themes: ['Artificial Intelligence and Machine Learning', 'Deep Learning and Neural Networks', 'Generative AI and Large Language Models', 'Data Science and Big Data Analytics', 'Internet of Things and Smart Applications', 'Edge and Fog Computing', 'Blockchain and Distributed Systems', 'Cybersecurity and Privacy', 'Smart Healthcare and Intelligent Systems', 'AI Applications in Industry 5.0'],
+      brochureUrl: '', guidelinesUrl: '',
+    },
+  ],
+  // Published books for sale on /books. Empty = section hidden.
+  publishedBooks: [],
+  // Verifiable achievements on the home page (students trained, papers supported …). Empty = hidden.
+  achievements: [],
   // "Become an author" books on /books. status: 'open' or 'sold'. Empty list = page shows a contact note.
   // SAMPLE rows (Nov 2026, until the client sends real ones). Delete them in admin or here.
   authorBooks: [
@@ -60,7 +121,7 @@ export const DEFAULT_SETTINGS = {
     { title: 'Renewable Energy Systems and Smart Grids (sample)', role: 'Chapter author', details: 'Edited book with ISBN.', price: '₹ 3,500', status: 'open' },
     { title: 'Research Methodology for Engineering Scholars (sample)', role: 'Co-author', details: 'Textbook with ISBN for PG and Ph.D. scholars.', price: '₹ 4,000', status: 'open' },
   ],
-  // Patents listed in the table on /patents. status: 'open' or 'sold'. Empty list = table hidden.
+  // Patents listed on /patents. type: 'utility' (default) or 'design'. status: see PATENT_STATUS in content.js. Empty list = table hidden.
   // SAMPLE rows, as above.
   patentListings: [
     { title: 'Smart irrigation system using IoT soil-moisture sensors (sample)', applicationNo: 'SAMPLE-0001', date: '12 Jan 2026', field: 'Agriculture, IoT', price: '₹ 15,000', status: 'open' },
@@ -105,6 +166,8 @@ export function mergeSettings(saved) {
     researchPackages: filled(saved, 'researchPackages'),
     patentPlans: filled(saved, 'patentPlans'),
     testimonials: list(saved, 'testimonials'),
+    ...Object.fromEntries(['demoLectures', 'internshipProjects', 'journals', 'conferences', 'patentFees', 'patentCertificates', 'chapterCalls', 'publishedBooks', 'achievements'].map((k) => [k, list(saved, k)])),
+    downloads: { ...DEFAULT_SETTINGS.downloads, ...(saved.downloads || {}) },
     authorBooks: list(saved, 'authorBooks'),
     patentListings: list(saved, 'patentListings'),
     updatedAt: saved.updatedAt || null,

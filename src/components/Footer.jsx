@@ -16,12 +16,12 @@ const COLS = [
   {
     title: 'Training',
     links: [
-      ['/training#courses', 'Data Science'],
-      ['/training#courses', 'Data Engineering'],
-      ['/training#courses', 'Data Analytics'],
-      ['/training#courses', 'DevOps'],
-      ['/training#courses', 'Python & Django'],
-      ['/internship', 'Internship'],
+      ['/training#courses', 'All courses'],
+      ['/training#demo', 'Free demo lectures'],
+      ['/training#enquiry', 'Register for a course'],
+      ['/internship', 'Internship programs'],
+      ['/#about', 'About us'],
+      ['/faqs', 'FAQs'],
     ],
   },
   {
@@ -29,9 +29,9 @@ const COLS = [
     links: [
       ['/research#journal', 'SCI / Scopus Journals'],
       ['/research#conference', 'IEEE / Springer Conferences'],
-      ['/research#chapter', 'Book Chapters'],
-      ['/research#book', 'Books with ISBN'],
-      ['/books', 'Become an author'],
+      ['/research#collaboration', 'Research Collaboration'],
+      ['/books#chapters', 'Book Chapters'],
+      ['/books#publish', 'Books with ISBN'],
       ['/patents', 'Patents'],
       [IJEPA.url, 'IJEPA Journal ↗'],
     ],
@@ -59,7 +59,7 @@ const Footer = ({ contact, social }) => {
           <div className="lg:col-span-2">
             <Logo onDark />
             <p className="mt-4 max-w-xs text-sm leading-relaxed opacity-80">
-              Pune-based training and research support organisation helping students, professionals and academicians grow through industry-ready software training, internships and ethical publication guidance.
+              Pune-based technology training, research and academic publication support for students, researchers, academicians and professionals.
             </p>
             <ul className="mt-5 space-y-2 text-sm opacity-90">
               {contact.email && <li><a href={`mailto:${contact.email}`} className="hover:underline">{contact.email}</a></li>}

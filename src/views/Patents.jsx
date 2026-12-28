@@ -1,96 +1,142 @@
 import React from 'react';
-import { Amount, ButtonLink, CheckList, ConsultCta, EnquireLinks, Eyebrow, H2, IconTile, Note, PageHero, PaperCard, Section, SectionHead, StatusBadge, StepCards, Table } from '../components/ui';
-import { PATENT_SERVICES, PATENT_STEPS } from '../data/content';
-import { cn } from '../lib/utils';
+import EnquiryForm from '../components/EnquiryForm';
+import PatentInventory from '../components/PatentInventory';
+import { Amount, ButtonLink, CheckList, Chips, Container, H2, Note, PageHero, PaperCard, Photo, Section, SectionHead, StepCards, Table } from '../components/ui';
+import { DESIGN_AREAS, PATENT_STEPS, UTILITY_FIELDS } from '../data/content';
+import { cn, safeUrl } from '../lib/utils';
 
-const POINTS = [
-  { icon: 'search', title: 'Search first', text: 'A patentability search tells you early whether your idea is new enough to file.' },
-  { icon: 'pen', title: 'Strong drafting', text: 'Clear claims and drawings make examination smoother.' },
-  { icon: 'lock', title: 'Confidential', text: 'We sign an NDA before you share any details.' },
-];
+const filled = (v) => String(v || '').trim();
 
-const PatentTable = ({ rows, contact }) => (
-  <Section id="listed" tone="secondary">
-    <SectionHead eyebrow="Patents" title="Our patents" text="Contact us by phone, email or WhatsApp about any patent listed below." />
-    <div className="mt-8">
-      <Table
-        minWidth={860}
-        head={['#', 'Patent title', 'Application no.', 'Date', 'Field', 'Price', 'Status', 'Enquire']}
-        rows={rows.map((p, i) => {
-          const sold = p.status === 'sold';
-          return [
-            <span key="n" className="text-muted-foreground">{i + 1}</span>,
-            <strong key="t" className="font-semibold text-foreground">{p.title}</strong>,
-            <span key="a" className="whitespace-nowrap">{p.applicationNo || '—'}</span>,
-            <span key="d" className="whitespace-nowrap">{p.date || '—'}</span>,
-            <span key="f" className="text-muted-foreground">{p.field || '—'}</span>,
-            <span key="p" className="whitespace-nowrap font-display font-semibold text-primary">{String(p.price || '').trim() || 'On request'}</span>,
-            <StatusBadge key="s" sold={sold} />,
-            sold ? <span key="e" className="text-xs text-muted-foreground">—</span> : <EnquireLinks key="e" contact={contact} about={p.title} />,
-          ];
-        })}
-      />
-    </div>
-  </Section>
+const FeeTable = ({ title, rows, k }) => (
+  <div>
+    <h3 className="mb-4 font-display text-xl font-semibold tracking-tight">{title}</h3>
+    <Table
+      minWidth={340}
+      head={['Component', 'Fee']}
+      rows={rows.map((r) => {
+        const total = /^total/i.test(r.component);
+        const cls = total ? 'font-semibold text-foreground' : '';
+        return [<span key="c" className={cls}>{r.component}</span>, <span key="f" className={cn('whitespace-nowrap', cls)}>{filled(r[k]) || 'On request'}</span>];
+      })}
+    />
+  </div>
 );
 
-const Patents = ({ settings }) => {
-  const listed = (settings.patentListings || []).filter((p) => String(p.title || '').trim());
+const Certificate = ({ c }) => {
+  const file = safeUrl(c.fileUrl);
+  const isImage = /\.(png|jpe?g|webp|gif|avif)(\?|$)/i.test(file);
+  const facts = [['Application no.', c.applicationNo], ['Publication no.', c.publicationNo], ['Applicant', c.applicant], ['Type', c.type], ['Filed', c.filingDate], ['Published', c.publicationDate], ['Granted', c.grantDate]].filter(([, v]) => filled(v));
   return (
-  <div>
-    <PageHero
-      crumbs={[{ label: 'Patents' }]}
-      eyebrow="Patent services"
-      title="Patent filing, publication & grant support"
-      intro="Protect your innovation. We help students, faculty, startups and institutions file patents in India, working with registered patent agents for every legal filing."
-      actions={<>{listed.length > 0 && <ButtonLink href="#listed" variant="accent">See our patents</ButtonLink>}<ButtonLink href="/contact?service=Patent" variant={listed.length ? 'outline-light' : 'accent'}>Discuss your invention, free</ButtonLink></>}
-    />
+    <PaperCard className="flex flex-col overflow-hidden p-0">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {isImage && <a href={file} target="_blank" rel="noreferrer"><img src={file} alt={`Certificate: ${c.title}`} loading="lazy" className="aspect-[4/3] w-full bg-secondary object-contain" /></a>}
+      <div className="flex flex-1 flex-col p-5">
+        <span className="self-start rounded-full bg-secondary px-3 py-1 text-xs font-semibold text-secondary-foreground">{c.label}</span>
+        <h3 className="mt-3 font-display text-lg font-semibold leading-snug tracking-tight">{c.title}</h3>
+        <dl className="mt-3 space-y-1 text-sm">
+          {facts.map(([k, v]) => <div key={k} className="flex justify-between gap-4"><dt className="text-muted-foreground">{k}</dt><dd className="text-right font-medium">{v}</dd></div>)}
+        </dl>
+        {file && !isImage && <a href={file} target="_blank" rel="noreferrer" className="mt-4 text-sm font-semibold text-primary hover:underline">View certificate ↗</a>}
+      </div>
+    </PaperCard>
+  );
+};
 
-    {listed.length > 0 && <PatentTable rows={listed} contact={settings.contact} />}
+const Patents = ({ settings, about, type }) => {
+  const listed = settings.patentListings.filter((p) => filled(p.title));
+  const design = listed.filter((p) => p.type === 'design');
+  const utility = listed.filter((p) => p.type !== 'design');
+  const certificates = settings.patentCertificates.filter((c) => filled(c.title));
+  return (
+    <div>
+      <PageHero
+        crumbs={[{ label: 'Patents' }]}
+        title="Patent and Design Protection for Your Ideas"
+        intro="Assistance for innovators, students, researchers, faculty members and entrepreneurs with utility patents and design registration in India."
+        actions={<><ButtonLink href="#utility" variant="accent">Utility patents</ButtonLink><ButtonLink href="#design" variant="outline-light">Design patents</ButtonLink><ButtonLink href="#enquiry" variant="outline-light">Send an enquiry</ButtonLink></>}
+        image={{ src: '/images/patents.jpg', alt: 'Engineer drawing technical plans at a workbench' }}
+      />
 
-    <Section>
-      <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
-        <div>
-          <Eyebrow>Services</Eyebrow>
-          <H2 className="mt-2">Idea to grant, handled carefully</H2>
-          <div className="mt-6"><CheckList items={PATENT_SERVICES} /></div>
+      <Section id="utility">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <H2>Protect your innovation through utility patent filing</H2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">BuildSoftTech provides assistance to innovators, students, researchers, faculty members and entrepreneurs in documenting and protecting their novel inventions through the Indian patent filing process.</p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">Our utility patent support covers inventions involving technical products, devices, systems, methods and technological improvements.</p>
+            <h3 className="mb-3 mt-6 font-display text-lg font-semibold tracking-tight">Fields covered</h3>
+            <Chips items={UTILITY_FIELDS} />
+          </div>
+          <Photo src="/images/utility-patent.jpg" alt="Electronic prototyping board" className="aspect-[4/3]" />
         </div>
-        <div className="grid content-start gap-4">
-          {POINTS.map((p) => (
-            <PaperCard key={p.title} className="flex gap-4 p-5">
-              <IconTile name={p.icon} />
-              <div>
-                <h3 className="font-display text-lg font-semibold tracking-tight">{p.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{p.text}</p>
-              </div>
+        {utility.length > 0 && (
+          <div id="listed" className="scroll-mt-24 pt-14">
+            <h3 className="mb-5 font-display text-2xl font-semibold tracking-tight">Available utility patent opportunities</h3>
+            <PatentInventory rows={utility} kind="utility" />
+          </div>
+        )}
+        <Note className="mt-6">An opportunity may involve licensing, assignment, legitimate co-inventorship or a new independent application. We confirm which one applies, in writing, before you pay. An inventor’s name on an existing patent cannot be bought: only people who contributed to the invention can be named as inventors.</Note>
+      </Section>
+
+      <Section id="design" tone="secondary">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <Photo src="/images/design-patent.jpg" alt="Designer drawing a plan on paper" className="aspect-[4/3]" />
+          <div>
+            <H2>Protect the unique appearance of your product</H2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">Design patent support is suitable for protecting the visual appearance and aesthetic features of eligible products under Indian design registration provisions.</p>
+            <h3 className="mb-3 mt-6 font-display text-lg font-semibold tracking-tight">Areas covered</h3>
+            <Chips items={DESIGN_AREAS} />
+          </div>
+        </div>
+        <h3 className="mb-5 mt-14 font-display text-2xl font-semibold tracking-tight">Available design registration opportunities</h3>
+        {design.length > 0 ? <PatentInventory rows={design} kind="design" /> : (
+          <p className="rounded-xl border border-border bg-card p-6 leading-relaxed text-muted-foreground">No designs are listed right now. <a href="/patents?type=Design#enquiry" className="font-semibold text-primary underline underline-offset-2">Tell us about your product</a> to register a new design.</p>
+        )}
+      </Section>
+
+      <Section id="process">
+        <SectionHead title="How a patent moves in India" />
+        <div className="mt-10"><StepCards items={PATENT_STEPS} cols={4} /></div>
+        <Note className="mt-8">Applications are filed through a registered patent agent. Publication usually takes about 18 months from filing, or about one month with early publication. Grant is decided solely by the Patent Office; no service provider can guarantee it.</Note>
+      </Section>
+
+      <Section id="fees" tone="secondary">
+        <SectionHead title="Fee structure" text="Government fees are separate from our professional charges. They depend on the applicant category, the number of claims and pages, and the filing or examination services needed." />
+        <div className="mt-10 grid gap-8 lg:grid-cols-2">
+          <FeeTable title="Utility patent" rows={settings.patentFees} k="utility" />
+          <FeeTable title="Design patent" rows={settings.patentFees} k="design" />
+        </div>
+        <h3 className="mt-14 font-display text-xl font-semibold tracking-tight">Service plans</h3>
+        <div className="mt-5 grid gap-5 lg:grid-cols-3">
+          {settings.patentPlans.map((p, i) => (
+            <PaperCard key={`${p.name}-${i}`} className={cn('flex flex-col gap-4', p.featured && 'border-2 border-accent')}>
+              <h4 className="font-display text-xl font-semibold tracking-tight">{p.name}</h4>
+              <Amount fee={p.fee} suffix="+ govt. fee" />
+              <CheckList items={p.features || []} />
             </PaperCard>
           ))}
         </div>
-      </div>
-    </Section>
+      </Section>
 
-    <Section tone="secondary">
-      <SectionHead eyebrow="Process in India" title="Seven steps to a granted patent" />
-      <div className="mt-10"><StepCards items={PATENT_STEPS} cols={4} /></div>
-      <Note className="mt-8">Publication usually takes about 18 months from filing, or about 1 month with early publication. Grant is decided solely by the Patent Office; no service provider can guarantee it.</Note>
-    </Section>
+      {certificates.length > 0 && (
+        <Section id="certificates">
+          <SectionHead title="Certificate gallery" text="A published application is not the same as a granted patent, so each certificate is labelled." />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{certificates.map((c, i) => <Certificate key={`${c.title}-${i}`} c={c} />)}</div>
+        </Section>
+      )}
 
-    <Section>
-      <SectionHead eyebrow="Packages" title="Professional fee plans" text="Government fees are charged at actuals." />
-      <div className="mt-10 grid gap-5 lg:grid-cols-3">
-        {settings.patentPlans.map((p, i) => (
-          <PaperCard key={`${p.name}-${i}`} className={cn('relative flex flex-col gap-4', p.featured && 'border-2 border-accent')}>
-            {p.featured && <span className="absolute -top-3 right-5 rounded-full bg-accent px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent-foreground">Recommended</span>}
-            <h3 className="font-display text-xl font-semibold tracking-tight">{p.name}</h3>
-            <Amount fee={p.fee} suffix="+ govt. fee" />
-            <CheckList items={p.features || []} />
-          </PaperCard>
-        ))}
-      </div>
-    </Section>
-
-    <ConsultCta contact={settings.contact} />
-  </div>
+      <section id="enquiry" className="scroll-mt-24">
+        <Container className="grid gap-10 py-16 lg:grid-cols-[1fr_1.5fr] lg:py-20">
+          <div>
+            <H2>Patent enquiry</H2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">Tell us about your invention in general terms and what you need.</p>
+            <Note tone="warn" className="mt-6">
+              <strong className="font-semibold">Keep your invention confidential.</strong> Do not describe how it works in this form. We sign a non-disclosure agreement (NDA) first, and only then ask for your abstract, drawings or design images.
+            </Note>
+          </div>
+          <EnquiryForm key={`${about}-${type}`} variant="patent" defaults={{ about, patent_type: type, topic: about ? 'Available opportunity' : undefined }} />
+        </Container>
+      </section>
+    </div>
   );
 };
 

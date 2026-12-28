@@ -3,15 +3,29 @@
 import React, { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Icon from '../Icon';
+import ListEditor from './ListEditor';
+import { LISTS } from './lists';
+
+const list = (id) => ({ id, label: LISTS[id].label, icon: LISTS[id].icon });
 
 const SECTIONS = [
   { id: 'courses', label: 'Courses & fees', icon: 'code' },
-  { id: 'authorBooks', label: 'Author books', icon: 'book' },
-  { id: 'patentListings', label: 'Patent listings', icon: 'lightbulb' },
+  list('demoLectures'),
   { id: 'internshipPlans', label: 'Internship plans', icon: 'briefcase' },
+  list('internshipProjects'),
   { id: 'researchPackages', label: 'Research packages', icon: 'book' },
+  list('journals'),
+  list('conferences'),
+  list('patentListings'),
+  list('patentFees'),
   { id: 'patentPlans', label: 'Patent plans', icon: 'lightbulb' },
+  list('patentCertificates'),
+  list('chapterCalls'),
+  { id: 'authorBooks', label: 'Author books', icon: 'book' },
+  list('publishedBooks'),
+  { id: 'downloads', label: 'Downloads', icon: 'book' },
   { id: 'home', label: 'Top bar & stats', icon: 'trending' },
+  list('achievements'),
   { id: 'testimonials', label: 'Testimonials', icon: 'star' },
   { id: 'contact', label: 'Contact & social', icon: 'mail' },
 ];
@@ -31,15 +45,6 @@ const Field = ({ label, value, onChange, hint, type = 'text', textarea, full, pl
 // Kept raw while typing (so Enter and commas work); the website trims and skips blanks.
 const toLines = (v) => v.split('\n');
 const toTags = (v) => v.split(',');
-
-const NEW_PATENT = { title: '', applicationNo: '', date: '', field: '', price: '', status: 'open' };
-const PATENT_COLS = [
-  ['title', 'Patent title', 260, 'Smart irrigation system using IoT'],
-  ['applicationNo', 'Application no.', 150, '202621012345'],
-  ['date', 'Date', 130, '12 Mar 2026'],
-  ['field', 'Field / domain', 170, 'Agriculture, IoT'],
-  ['price', 'Price', 110, '₹ 15,000'],
-];
 
 const NEW_BOOK = { title: '', role: '', details: '', price: '', status: 'open' };
 
@@ -154,6 +159,8 @@ const AdminDashboard = ({ initial, initialSection }) => {
                       {ICON_CHOICES.map((n) => <option key={n}>{n}</option>)}
                     </select>
                   </div>
+                  <Field label="Batch / admission status" value={c.admission} onChange={(v) => set(['courses', i, 'admission'], v)} placeholder="Admissions open, starts 15 Jan" hint="Optional. Shown on the course card." />
+                  <Field label="Syllabus PDF link" value={c.syllabusUrl} onChange={(v) => set(['courses', i, 'syllabusUrl'], v)} placeholder="https://" hint="Optional. Adds a Download syllabus link." />
                   <Field full label="What it covers" value={c.summary} onChange={(v) => set(['courses', i, 'summary'], v)} textarea />
                   <Field full label="Tools (comma separated)" value={(c.tags || []).join(',')} onChange={(v) => set(['courses', i, 'tags'], toTags(v))} />
                 </div>
@@ -166,8 +173,8 @@ const AdminDashboard = ({ initial, initialSection }) => {
         {section === 'authorBooks' && (
           <>
             <p className="form-hint" style={{ marginBottom: 14 }}>
-              Books listed on the <a href="/books" target="_blank" rel="noreferrer">Become an author</a> page. Visitors contact you by phone, email or WhatsApp (from Contact &amp; social).
-              Mark a book as sold when its author places are filled; it stays on the page as “Sold out”. Delete it to remove it completely. Remember to save.
+              Books listed on the <a href="/books" target="_blank" rel="noreferrer">Books</a> page. Visitors contact you by phone, email or WhatsApp (from Contact &amp; social).
+              Mark a book as sold when its author places are filled; it stays on the page as “Full”. Delete it to remove it completely. Remember to save.
             </p>
             {!settings.authorBooks.length && <div className="portal-empty" style={{ marginBottom: 16 }}><p>No books yet. Add the first one below.</p></div>}
             {settings.authorBooks.map((b, i) => {
@@ -203,48 +210,14 @@ const AdminDashboard = ({ initial, initialSection }) => {
           </>
         )}
 
-        {section === 'patentListings' && (
+        {LISTS[section] && <ListEditor key={section} id={section} list={LISTS[section]} rows={settings[section]} onChange={(rows) => set([section], rows)} />}
+
+        {section === 'downloads' && (
           <div className="admin-card">
-            <p className="form-hint" style={{ marginBottom: 14 }}>
-              The patents table on the <a href="/patents" target="_blank" rel="noreferrer">Patents</a> page. One row per patent. Leave price empty to show “On request”.
-              Set a patent to Sold when it is taken; it stays in the table marked “Sold”. Remember to save.
-            </p>
-            {!settings.patentListings.length && <div className="portal-empty" style={{ marginBottom: 16 }}><p>No patents yet. Add the first one below. The table is hidden on the website until you do.</p></div>}
-            {settings.patentListings.length > 0 && (
-              <div className="table-wrap">
-                <table className="data-table admin-table">
-                  <thead><tr><th>#</th>{PATENT_COLS.map(([, label]) => <th key={label}>{label}</th>)}<th>Status</th><th /></tr></thead>
-                  <tbody>
-                    {settings.patentListings.map((p, i) => (
-                      <tr key={i}>
-                        <td style={{ verticalAlign: 'middle' }}>{i + 1}</td>
-                        {PATENT_COLS.map(([key, , width, ph]) => (
-                          <td key={key}>
-                            {key === 'title'
-                              ? <textarea className="form-textarea" style={{ minWidth: width, minHeight: 60 }} value={p[key] || ''} placeholder={ph} onChange={(e) => set(['patentListings', i, key], e.target.value)} />
-                              : <input className="form-input" style={{ minWidth: width }} value={p[key] || ''} placeholder={ph} onChange={(e) => set(['patentListings', i, key], e.target.value)} />}
-                          </td>
-                        ))}
-                        <td>
-                          <select className="form-select" value={p.status === 'sold' ? 'sold' : 'open'} onChange={(e) => set(['patentListings', i, 'status'], e.target.value)}>
-                            <option value="open">Available</option>
-                            <option value="sold">Sold</option>
-                          </select>
-                        </td>
-                        <td>
-                          <div className="row-actions" style={{ flexWrap: 'nowrap' }}>
-                            <button type="button" className="admin-icon-btn" onClick={() => moveRow('patentListings', i, -1)} aria-label="Move up">↑</button>
-                            <button type="button" className="admin-icon-btn" onClick={() => moveRow('patentListings', i, 1)} aria-label="Move down">↓</button>
-                            <button type="button" className="admin-icon-btn is-danger" onClick={() => { if (window.confirm(`Delete “${p.title || 'this patent'}”?`)) removeRow('patentListings', i); }} aria-label="Delete patent"><Icon name="x" size={14} /></button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-            <button type="button" className="button button-light" style={{ marginTop: 14 }} onClick={() => addRow('patentListings', { ...NEW_PATENT })}><Icon name="plus" size={14} /> Add patent</button>
+            <p className="form-hint" style={{ marginBottom: 14 }}>Upload the file to Google Drive (or similar), share it as “Anyone with the link” and paste the address here. A button appears on the Internship page only when its link is set.</p>
+            <Field label="Internship brochure" value={settings.downloads.internshipBrochure} onChange={(v) => set(['downloads', 'internshipBrochure'], v)} placeholder="https://" />
+            <Field label="Sample offer letter" value={settings.downloads.sampleOfferLetter} onChange={(v) => set(['downloads', 'sampleOfferLetter'], v)} placeholder="https://" />
+            <Field label="Sample certificate" value={settings.downloads.sampleCertificate} onChange={(v) => set(['downloads', 'sampleCertificate'], v)} placeholder="https://" />
           </div>
         )}
 

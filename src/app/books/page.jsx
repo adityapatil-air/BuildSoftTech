@@ -2,11 +2,10 @@ import Page from '../../views/Books';
 import { getSettings } from '../../lib/store';
 
 export const metadata = {
-  title: 'Become an Author',
-  description: 'Books with ISBN that are open for authors. See the price and contact BuildSoftTech by phone, email or WhatsApp to join.',
+  title: 'Book Chapters & ISBN Publishing',
+  description: 'Contribute a chapter to an upcoming international edited book, or publish your own academic book with ISBN.',
 };
 
-export default async function Route() {
-  const settings = await getSettings();
-  return <Page settings={settings} />;
+export default async function Route({ searchParams }) {
+  return <Page settings={await getSettings()} topic={String(searchParams?.topic || '')} about={String(searchParams?.about || '')} />;
 }

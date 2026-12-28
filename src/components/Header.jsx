@@ -10,7 +10,6 @@ import { IJEPA } from '../data/site';
 
 const NAV = [
   { href: '/', label: 'Home', exact: true },
-  { href: '/about', label: 'About' },
   { href: '/training', label: 'Training' },
   { href: '/internship', label: 'Internship' },
   // Client request: Research opens the IJEPA journal directly. The research services page

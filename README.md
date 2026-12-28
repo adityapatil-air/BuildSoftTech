@@ -53,12 +53,17 @@ Test logins are written to `.data/test-accounts.json` (gitignored). `test:permis
 | `src/lib/` | Settings store (file or Supabase) and admin auth |
 | `src/views/` | One file per route (`Audiences.jsx` and `Policies.jsx` hold several) |
 
+## Photos
+
+`public/images/` holds free Unsplash photos; sources are in `docs/PHOTO_CREDITS.md`. Course cards pick a photo from the course title (`coursePhoto` in `src/data/content.js`).
+
+## Editable lists
+
+Lectures, projects, journals, conferences, patents, certificates, chapter calls and books are described once in `src/components/admin/lists.js` and share one editor. Form fields live in `src/data/forms.js`. Run `supabase/005_enquiry_lead_status.sql` once to enable the Follow-up and Converted lead stages.
+
 ## Before launch
 
 - Confirm the email address and WhatsApp number in `src/data/site.js`.
 - Replace the placeholder research titles / fees in `COLLAB_TOPICS` and `PACKAGES` (`src/data/content.js`).
 - Review the drafted Privacy, Terms and Refund policy texts in `src/views/Policies.jsx`.
-- Contact is by email and phone only (no form yet); add an enquiry form or API route when the backend is built.
 - Set the three Supabase variables in the Vercel project settings before going live.
-- "Who we serve" photos are hot-linked from Unsplash; replace with the client's own photos in `public/` when available (`AUDIENCES` in `src/views/Home.jsx`).
-- The home hero image `public/hero.jpg` comes from the Lovable project and is AI-generated (the text on the books and wall is garbled); replace it with a real photo.

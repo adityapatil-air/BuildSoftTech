@@ -3,9 +3,9 @@ import { getSettings } from '../../lib/store';
 
 export const metadata = {
   title: 'Research & Publication Support',
-  description: 'Guidance for SCI / Scopus journals, IEEE and Springer conferences, book chapters and books with ISBN, from manuscript to reviewer response.',
+  description: 'Support for SCI and Scopus journals, IEEE and Springer conferences, and research collaboration, from manuscript to reviewer response.',
 };
 
-export default async function Route() {
-  return <Page settings={await getSettings()} />;
+export default async function Route({ searchParams }) {
+  return <Page settings={await getSettings()} topic={String(searchParams?.topic || '')} about={String(searchParams?.about || '')} />;
 }

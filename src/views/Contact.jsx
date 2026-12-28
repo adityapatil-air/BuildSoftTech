@@ -2,8 +2,6 @@ import React from 'react';
 import EnquiryForm from '../components/EnquiryForm';
 import { IconTile, PageHero, PaperCard, Section, waLink } from '../components/ui';
 
-const SERVICES = ['Training', 'Internship', 'Journal publication', 'Conference publication', 'Book', 'Book chapter', 'Patent'];
-
 const Item = ({ icon, label, children }) => (
   <PaperCard className="flex gap-4 p-5">
     <IconTile name={icon} />
@@ -45,7 +43,7 @@ const Contact = ({ settings, service }) => {
             )}
           </div>
           <div>
-            <EnquiryForm key={service || 'none'} variant="contact" title="Send us a message" options={SERVICES} defaultTopic={service} />
+            <EnquiryForm key={service || 'none'} variant="contact" title="Send us a message" defaults={{ topic: service }} />
             <p className="mt-4 text-sm text-muted-foreground">To share a manuscript or invention document, email it to {c.researchEmail || c.email} after sending this form. We sign an NDA on request.</p>
           </div>
         </div>

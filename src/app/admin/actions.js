@@ -2,6 +2,7 @@
 
 // Admin server actions. Every write runs through the signed-in admin's Supabase session, so the
 // database row-level-security rules apply on top of the requireAdmin() check.
+import { LEAD_STATUS } from '../../lib/enquiries';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { requireAdmin } from '../../lib/session';
@@ -329,13 +330,14 @@ export async function goTo(fd) {
 
 // ---------------------------------------------------------------- enquiries
 
-const ENQUIRY_STATUS = ['new', 'contacted', 'closed'];
+const ENQUIRY_STATUS = Object.keys(LEAD_STATUS);
 
 export async function setEnquiryStatus(fd) {
   const { supabase } = await requireAdmin('/admin/enquiries');
   const id = str(fd, 'id', 40);
   if (!isUuid(id)) fail('/admin/enquiries', 'Unknown enquiry.');
   const { error } = await supabase.from('enquiries').update({ status: oneOf(fd, 'status', ENQUIRY_STATUS, 'new') }).eq('id', id);
+  if (error?.code === '23514') fail('/admin/enquiries', 'Run supabase/005_enquiry_lead_status.sql once in the Supabase SQL editor to use Follow-up and Converted.');
   if (error) fail('/admin/enquiries', error);
   revalidatePath('/admin/enquiries');
   back(localPath(fd, 'back', '/admin/enquiries'), 'Enquiry updated.');

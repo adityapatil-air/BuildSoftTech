@@ -11,5 +11,5 @@ export const metadata = {
 export default async function Route({ searchParams }) {
   const settings = await getSettings();
   const notice = searchParams?.error || searchParams?.ok ? <div className="wrap" style={{ paddingTop: 24 }}><Flash searchParams={searchParams} /></div> : null;
-  return <Page settings={settings} plan={String(searchParams?.plan || '')} batches={<>{notice}<OpenBatches kind="internship" back="/internship" alt={false} /></>} />;
+  return <Page settings={settings} plan={String(searchParams?.plan || '')} domain={String(searchParams?.domain || '')} batches={<>{notice}<OpenBatches kind="internship" back="/internship" alt={false} /></>} />;
 }

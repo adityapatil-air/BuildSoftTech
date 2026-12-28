@@ -1,79 +1,43 @@
 import React from 'react';
 import Link from 'next/link';
-import { ButtonLink, ConsultCta, Container, Eyebrow, H2, Ico, IconTile, PaperCard, Section, SectionHead } from '../components/ui';
-import { WHY_US } from '../data/content';
+import { ButtonLink, ConsultCta, Container, Eyebrow, H2, HeroPhoto, Ico, PaperCard, Photo, Section, SectionHead } from '../components/ui';
+import { AUDIENCES, CORE_VALUES, SERVICES, WHY_US } from '../data/content';
 import VantaBg from '../components/motion/VantaBg';
 import { IJEPA } from '../data/site';
-
-const WHAT_WE_DO = [
-  { title: 'Software Training', text: 'job-ready courses', icon: 'code', href: '/training' },
-  { title: 'Paid Internship', text: '45 days to 6 months', icon: 'briefcase', href: '/internship' },
-  { title: 'Research Publication', text: 'Journals, conferences, books', icon: 'book', href: '/research' },
-  { title: 'Patent Support', text: 'Search, filing, grant', icon: 'bulb', href: '/patents' },
-];
-
-const SERVICES = [
-  { title: 'Software Training', text: 'Data Science, Data Engineering, Data Analytics, DevOps, Python and Django. Online, offline and weekend batches.', icon: 'code', href: '/training', more: 'View courses' },
-  { title: 'Paid Internship', text: '45+ day hands-on internships on live projects with a verifiable completion certificate.', icon: 'briefcase', href: '/internship', more: 'Apply now' },
-  { title: 'Journal Publication Support', text: 'Guidance for SCI / Scopus-indexed journals, from manuscript preparation to journal selection and revisions.', icon: 'book', href: '/research#journal', more: 'Learn more' },
-  { title: 'Conference Publication Support', text: 'IEEE and Springer conference papers: formatting, plagiarism check and submission support.', icon: 'presentation', href: '/research#conference', more: 'Learn more' },
-  { title: 'Books & Book Chapters', text: 'Books with ISBN and book chapter support for reputed international publishers.', icon: 'bookmark', href: '/research#book', more: 'Learn more' },
-  { title: 'Patent Services', text: 'Patent drafting, filing, publication and examination-response support with registered patent agents.', icon: 'bulb', href: '/patents', more: 'Learn more' },
-];
+import { cn } from '../lib/utils';
 
 const initials = (name) => String(name || '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '•';
 
 const Home = ({ settings, upcoming }) => {
-  const { stats, courses, contact, testimonials } = settings;
+  const { stats, contact, testimonials } = settings;
   const shownStats = (stats || []).filter((s) => s.value && s.label).slice(0, 4);
   const reviews = (testimonials || []).filter((t) => t.quote && t.name);
+  const achievements = (settings.achievements || []).filter((a) => a.value && a.label);
 
   return (
     <div>
       {/* Hero */}
       <section data-hero className="relative overflow-hidden border-b border-border bg-primary text-primary-foreground">
         <VantaBg variant="home" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/85 via-primary/30 to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/60 to-primary/20" />
         <div className="hero-grid-bg relative">
-          <Container className="grid items-center gap-10 py-16 lg:grid-cols-[1.15fr_1fr] lg:py-28">
+          <Container className="grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-24">
             <div>
-              <div data-hero-item><Eyebrow tone="accent">Training · Internship · Research · Patents</Eyebrow></div>
-              <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
-                Learn industry skills. Publish quality research. <span className="text-accent">Protect your innovation.</span>
+              <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+                Build Skills. Advance Research. <span className="text-accent">Protect Innovation.</span>
               </h1>
-              <p data-hero-item className="mt-5 max-w-xl text-base leading-relaxed opacity-85">
-                Job-oriented software training, certified paid internships, and end-to-end research publication and patent support, all under one roof in Pune.
+              <p data-hero-item className="mt-5 max-w-xl text-base leading-relaxed opacity-90">
+                BuildSoftTech is a technology training, research and innovation support platform dedicated to empowering students, researchers, faculty members and professionals through industry-oriented software training, internships, research publication assistance, patent services and academic book publishing.
               </p>
               <div data-hero-item className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href="/training" variant="accent">Explore courses</ButtonLink>
-                <ButtonLink href="/research" variant="outline-light">Research services</ButtonLink>
+                <ButtonLink href="/training" variant="accent">Explore Our Courses</ButtonLink>
+                <ButtonLink href="/internship" variant="outline-light">Apply for Internship</ButtonLink>
+                <ButtonLink href="/research" variant="outline-light">Explore Research Services</ButtonLink>
+                <ButtonLink href="/patents" variant="outline-light">Explore Patents</ButtonLink>
+                <ButtonLink href="/books" variant="outline-light">Explore Books</ButtonLink>
               </div>
-              {(contact.email || contact.phoneDisplay) && (
-                <p data-hero-item className="mt-6 text-sm opacity-70">
-                  Questions?{' '}
-                  {contact.email && <a href={`mailto:${contact.email}`} className="underline underline-offset-2">{contact.email}</a>}
-                  {contact.email && contact.phoneDisplay && ' · '}
-                  {contact.phoneDisplay && <a href={`tel:${contact.phoneLink}`} className="underline underline-offset-2">{contact.phoneDisplay}</a>}
-                </p>
-              )}
             </div>
-            <div data-hero-pop className="rounded-xl border border-primary-foreground/15 bg-primary/40 p-6 shadow-2xl backdrop-blur-md">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] opacity-70">What we do</p>
-              <ul className="mt-4 divide-y divide-primary-foreground/10">
-                {WHAT_WE_DO.map((w, i) => (
-                  <li key={w.title}>
-                    <Link href={w.href} className="group flex items-center gap-4 py-3.5">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-accent text-accent-foreground"><Ico name={w.icon} size={20} /></span>
-                      <span className="flex-1">
-                        <span className="block font-display text-lg font-semibold group-hover:underline">{w.title}</span>
-                        <span className="block text-sm opacity-75">{i === 0 ? `${courses.length} ${w.text}` : w.text}</span>
-                      </span>
-                      <span aria-hidden="true" className="opacity-60 transition-transform group-hover:translate-x-0.5">→</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <HeroPhoto src="/images/home.jpg" alt="Students learning together with laptops" inset="/images/home-library.jpg" insetAlt="Curved library shelves" />
           </Container>
         </div>
       </section>
@@ -91,48 +55,91 @@ const Home = ({ settings, upcoming }) => {
         </section>
       )}
 
-      {/* Services */}
-      <Section>
-        <SectionHead eyebrow="Our services" title="Everything you need to grow your career and research" text="Six services, one trusted team." />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Services: two wide cards, then three */}
+      <Section id="services">
+        <SectionHead title="Our services" text="Training, internships, research, patents and publishing, all in one place." />
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {SERVICES.map((s, i) => (
-            <Link key={s.title} href={s.href} className="paper-card group flex flex-col rounded-xl p-6 transition-transform hover:-translate-y-0.5">
-              <div className="flex items-center justify-between">
-                <IconTile name={s.icon} />
-                <span className="font-display text-sm font-semibold text-accent">{String(i + 1).padStart(2, '0')}</span>
+            <Link key={s.title} href={s.href} className={cn('paper-card group flex flex-col overflow-hidden rounded-xl', i < 2 ? 'lg:col-span-3' : 'lg:col-span-2', i === 0 && 'sm:col-span-2')}>
+              <Photo src={s.image} alt={s.alt} sizes="(min-width: 1024px) 50vw, 100vw" className={cn('rounded-none [&_img]:transition-transform [&_img]:duration-500 group-hover:[&_img]:scale-[1.03]', i < 2 ? 'aspect-[2/1]' : 'aspect-[16/10]')} />
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="font-display text-xl font-semibold tracking-tight text-foreground">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
+                {s.tags && <p className="mt-3 text-sm font-medium text-foreground">{s.tags.join(' · ')}</p>}
+                <span className="mt-auto pt-4 text-sm font-semibold text-primary group-hover:underline">{s.more} <span aria-hidden="true">→</span></span>
               </div>
-              <h3 className="mt-4 font-display text-xl font-semibold tracking-tight text-foreground">{s.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
-              <span className="mt-4 inline-block text-sm font-semibold text-primary group-hover:underline">{s.more} →</span>
             </Link>
           ))}
         </div>
       </Section>
 
-      {/* Why us */}
-      <section className="border-y border-border bg-secondary">
-        <Container className="grid gap-10 py-16 lg:grid-cols-[1fr_1.4fr] lg:py-20">
+      {/* About (merged from the old About page) */}
+      <Section id="about" tone="secondary">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+          <Photo src="/images/about.jpg" alt="A team working around a shared table" className="aspect-[4/3]" />
           <div>
-            <Eyebrow>Why BuildSoftTech</Eyebrow>
-            <H2 className="mt-2">Practical learning, honest guidance</H2>
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              We keep batches small, projects real and our research process transparent, so you get results you can stand behind.
-            </p>
-            <ButtonLink href="/about" variant="primary" className="mt-6">About us</ButtonLink>
+            <H2>About BuildSoftTech</H2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">BuildSoftTech is a Pune-based technology training, research and academic publication support organisation committed to empowering students, researchers, academicians and professionals.</p>
+            <p className="mt-3 leading-relaxed text-muted-foreground"><strong className="font-semibold text-foreground">Our mission</strong> is to bridge the gap between academic knowledge and industry requirements through practical software training, structured internships, research development, intellectual property support and academic publishing.</p>
+            <p className="mt-3 leading-relaxed text-muted-foreground"><strong className="font-semibold text-foreground">Our vision</strong> is to become a trusted name in India for skill development and ethical research support.</p>
+            <p className="mt-3 leading-relaxed text-muted-foreground">Our focus is on quality, transparency, innovation and professional guidance.</p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {WHY_US.map((f) => (
-              <PaperCard key={f.title} className="flex gap-4 p-5">
-                <IconTile name={f.icon} className="h-10 w-10" />
-                <div>
-                  <h3 className="font-display text-lg font-semibold tracking-tight">{f.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{f.text}</p>
-                </div>
-              </PaperCard>
-            ))}
+        </div>
+        <dl className="mt-12 grid gap-x-8 gap-y-6 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-5">
+          {CORE_VALUES.map((v) => (
+            <div key={v.title}>
+              <dt className="font-display text-lg font-semibold tracking-tight">{v.title}</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{v.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      {/* Why us */}
+      <Section id="why">
+        <div className="grid items-stretch gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
+          <Photo src="/images/why.jpg" alt="Mentor explaining a point during a session" sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[4/3] lg:aspect-auto lg:min-h-[420px]" />
+          <div>
+            <H2>Why choose BuildSoftTech?</H2>
+            <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
+              {WHY_US.map((w) => (
+                <li key={w.text} className="flex items-center gap-4 border-b border-border py-4">
+                  <Ico name={w.icon} size={24} className="shrink-0 text-accent" />
+                  <span className="font-medium leading-snug">{w.text}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-        </Container>
-      </section>
+        </div>
+      </Section>
+
+      {/* Audience and founder */}
+      <Section id="audience" tone="secondary">
+        <div className="grid gap-12 lg:grid-cols-2">
+          <div>
+            <H2>Who we work with</H2>
+            <ul className="mt-6 grid gap-3">
+              {AUDIENCES.map((a) => (
+                <li key={a.text} className="flex items-center gap-4 rounded-lg border border-border bg-card px-4 py-3">
+                  <Ico name={a.icon} size={20} className="shrink-0 text-accent" />
+                  <span className="text-sm font-medium">{a.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <PaperCard className="flex flex-col justify-center p-8">
+            <div className="flex items-center gap-4">
+              <span className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-primary font-display text-2xl font-semibold text-primary-foreground">SS</span>
+              <div>
+                <h3 className="font-display text-2xl font-semibold tracking-tight">Prof. Sandeep Shiravale</h3>
+                <p className="mt-1 text-sm font-medium text-muted-foreground">Founder</p>
+              </div>
+            </div>
+            <blockquote className="mt-6 font-display text-xl leading-relaxed text-foreground">&ldquo;I started BuildSoftTech to give learners and researchers the practical guidance I wished I had: real skills, real projects and honest research mentoring.&rdquo;</blockquote>
+            <p className="mt-6 text-sm leading-relaxed text-muted-foreground">M.E. (Information Technology), Ph.D. research scholar. Assistant Professor since 2012, with 10 years of prior industry experience in networking. CCNA, Palo Alto Networks trainer and Fortinet certified. Research interests: blockchain, additive manufacturing and machine learning.</p>
+          </PaperCard>
+        </div>
+      </Section>
 
       {/* IJEPA */}
       <section className="border-b border-border bg-primary text-primary-foreground">
@@ -170,6 +177,20 @@ const Home = ({ settings, upcoming }) => {
               </PaperCard>
             ))}
           </div>
+        </Section>
+      )}
+
+      {achievements.length > 0 && (
+        <Section id="achievements" tone="secondary">
+          <SectionHead title="Success stories and achievements" />
+          <dl className="mt-8 grid grid-cols-2 gap-6 md:grid-cols-4">
+            {achievements.map((a) => (
+              <div key={a.label} className="flex flex-col-reverse justify-end">
+                <dt className="mt-1 text-sm text-muted-foreground">{a.label}</dt>
+                <dd data-count className="font-display text-4xl font-semibold tracking-tight text-primary">{a.value}</dd>
+              </div>
+            ))}
+          </dl>
         </Section>
       )}
 

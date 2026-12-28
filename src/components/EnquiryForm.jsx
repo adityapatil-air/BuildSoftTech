@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import { useFormState, useFormStatus } from 'react-dom';
 import { submitEnquiry } from '../app/actions/enquiry';
+import { FORMS } from '../data/forms';
 
 const Field = ({ label, id, full, children }) => (
   <div className={`form-group${full ? ' full' : ''}`}>
@@ -16,52 +17,50 @@ const Submit = ({ label }) => {
   return <button className="button button-primary" type="submit" disabled={pending}>{pending ? 'Sending…' : label}</button>;
 };
 
-// variant: 'demo' (training), 'internship', 'contact'
-const EnquiryForm = ({ variant, title, options = [], defaultTopic = '', durations = [], defaultDuration }) => {
+// variant: a key of FORMS in src/data/forms.js. defaults: starting values by field name
+// ('topic', 'about', 'duration' …), used by the "Enquire" links around the site.
+const EnquiryForm = ({ variant, title, options, defaults = {} }) => {
   const [state, action] = useFormState(submitEnquiry, null);
   const ref = useRef(null);
   useEffect(() => { if (state?.ok) ref.current?.reset(); }, [state]);
-  const p = variant.slice(0, 1);
-  const topicLabel = { demo: 'Course', internship: 'Domain', contact: 'Service' }[variant];
-  const submitLabel = { demo: 'Book free demo', internship: 'Submit application', contact: 'Send message' }[variant];
+  const form = FORMS[variant];
+  const topics = options || form.topics;
+  const id = (name) => `${variant}-${name}`;
 
   return (
     <form ref={ref} action={action} className="paper-card relative rounded-xl p-6 sm:p-8">
       {title && <h2 className="mb-5 font-display text-2xl font-semibold tracking-tight">{title}</h2>}
-      <input type="hidden" name="kind" value={variant} />
-      <div className="hp-field" aria-hidden="true"><label htmlFor={`${p}-website`}>Website</label><input id={`${p}-website`} name="company_website" tabIndex={-1} autoComplete="off" /></div>
+      <input type="hidden" name="form" value={variant} />
+      <div className="hp-field" aria-hidden="true"><label htmlFor={id('website')}>Website</label><input id={id('website')} name="company_website" tabIndex={-1} autoComplete="off" /></div>
       <div className="form-grid">
-        <Field label="Full name" id={`${p}-name`}><input className="form-input" id={`${p}-name`} name="full_name" required autoComplete="name" /></Field>
-        <Field label="Mobile" id={`${p}-mobile`}><input className="form-input" id={`${p}-mobile`} name="mobile" type="tel" required autoComplete="tel" /></Field>
-        <Field label="Email" id={`${p}-email`}><input className="form-input" id={`${p}-email`} name="email" type="email" required autoComplete="email" /></Field>
-        {variant === 'internship' && (
-          <Field label="College" id={`${p}-college`}><input className="form-input" id={`${p}-college`} name="college" autoComplete="organization" /></Field>
-        )}
-        <Field label={topicLabel} id={`${p}-topic`}>
-          <select className="form-select" id={`${p}-topic`} name="topic" defaultValue={options.includes(defaultTopic) ? defaultTopic : options[0]}>
-            {options.map((o) => <option key={o}>{o}</option>)}
+        <Field label="Full name" id={id('name')}><input className="form-input" id={id('name')} name="full_name" required autoComplete="name" /></Field>
+        <Field label="Mobile / WhatsApp" id={id('mobile')}><input className="form-input" id={id('mobile')} name="mobile" type="tel" required autoComplete="tel" /></Field>
+        <Field label="Email" id={id('email')}><input className="form-input" id={id('email')} name="email" type="email" required autoComplete="email" /></Field>
+        <Field label={form.topicLabel} id={id('topic')}>
+          <select className="form-select" id={id('topic')} name="topic" defaultValue={topics.includes(defaults.topic) ? defaults.topic : topics[0]}>
+            {topics.map((o) => <option key={o}>{o}</option>)}
           </select>
         </Field>
-        {variant === 'demo' && (
-          <>
-            <Field label="Preferred mode" id={`${p}-mode`}>
-              <select className="form-select" id={`${p}-mode`} name="mode"><option>Online</option><option>Offline</option><option>Weekend</option></select>
-            </Field>
-            <Field label="Qualification" id={`${p}-qual`}><input className="form-input" id={`${p}-qual`} name="qualification" /></Field>
-          </>
-        )}
-        {variant === 'internship' && (
-          <Field label="Duration" id={`${p}-duration`}>
-            <select className="form-select" id={`${p}-duration`} name="duration" defaultValue={defaultDuration}>{durations.map((d) => <option key={d}>{d}</option>)}</select>
+        {form.fields.map((f) => (
+          <Field key={f.name} label={f.label} id={id(f.name)} full={f.full}>
+            {f.options ? (
+              <select className="form-select" id={id(f.name)} name={f.name} defaultValue={f.options.includes(defaults[f.name]) ? defaults[f.name] : f.options[0]}>
+                {f.options.map((o) => <option key={o}>{o}</option>)}
+              </select>
+            ) : (
+              <input className="form-input" id={id(f.name)} name={f.name} type={f.type || 'text'} placeholder={f.placeholder} autoComplete={f.autoComplete} defaultValue={defaults[f.name] || ''} maxLength={160} />
+            )}
           </Field>
-        )}
-        {variant !== 'internship' && (
-          <Field label="Message" id={`${p}-msg`} full>
-            <textarea className="form-textarea" id={`${p}-msg`} name="message" required={variant === 'contact'} />
-          </Field>
-        )}
+        ))}
+        <Field label={form.messageLabel} id={id('msg')} full>
+          <textarea className="form-textarea" id={id('msg')} name="message" required={form.messageRequired} maxLength={3000} />
+        </Field>
+        <label className="form-consent full">
+          <input type="checkbox" name="consent" value="Yes" required />
+          <span>I agree to be contacted by BuildSoftTech by phone, email or WhatsApp about this enquiry.</span>
+        </label>
         <div className="full">
-          <Submit label={submitLabel} />
+          <Submit label={form.submit} />
           {state?.message && <div className={`form-msg ${state.ok ? 'ok' : 'error'}`} role="status">{state.message}</div>}
         </div>
       </div>
