@@ -7,7 +7,6 @@ import {
   MapPin, Monitor, PenLine, Phone, Presentation, School, ShieldCheck, Sparkles, Target, Terminal, Users, Zap,
 } from 'lucide-react';
 import { cn, safeUrl } from '../lib/utils';
-import VantaBg from './motion/VantaBg';
 
 // Shared building blocks for the public pages, in the editorial style of the Lovable design.
 
@@ -127,7 +126,7 @@ export const TextLink = ({ href, children, className }) =>
     : <Link href={href} className={cn('text-primary hover:underline', className)}>{children}</Link>;
 
 // Photo that fills its rounded frame. className sets the shape, e.g. aspect-[4/3].
-export const Photo = ({ src, alt = '', className, sizes = '(min-width: 1024px) 50vw, 100vw', priority }) => (
+export const Photo = ({ src, alt = '', className, sizes = '(min-width: 1200px) 560px, (min-width: 1024px) 50vw, 100vw', priority }) => (
   <div className={cn('relative overflow-hidden rounded-xl bg-secondary', className)}>
     <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
   </div>
@@ -135,7 +134,7 @@ export const Photo = ({ src, alt = '', className, sizes = '(min-width: 1024px) 5
 
 // Hero photo on the right: thin saffron outline behind.
 export const HeroPhoto = ({ src, alt }) => (
-  <div data-hero-pop className="relative mx-auto w-full max-w-xl lg:max-w-none">
+  <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
     <div className="relative">
       <span aria-hidden="true" className="absolute -right-3 -top-3 hidden h-full w-full rounded-2xl border border-accent/70 sm:block" />
       <Photo src={src} alt={alt} priority className="aspect-[4/3] rounded-2xl shadow-2xl" />
@@ -145,22 +144,20 @@ export const HeroPhoto = ({ src, alt }) => (
 
 // Navy hero with the faint grid, used at the top of every inner page. image = { src, alt }.
 export const PageHero = ({ eyebrow, title, intro, actions, children, crumbs, image }) => (
-  <section data-hero className="relative overflow-hidden border-b border-border bg-primary text-primary-foreground">
-    <VantaBg variant="page" />
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/50 to-transparent" />
+  <section className="relative overflow-hidden border-b border-border bg-primary text-primary-foreground">
     <div className="hero-grid-bg relative">
       <Container className={cn('py-16 lg:py-20', image && 'grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14')}>
         <div>
         {crumbs && (
-          <p data-hero-item className="mb-4 text-xs opacity-60">
+          <p className="mb-4 text-xs opacity-60">
             <Link href="/" className="hover:underline">Home</Link>
             {crumbs.map((c) => <React.Fragment key={c.label}> / {c.href ? <Link href={c.href} className="hover:underline">{c.label}</Link> : c.label}</React.Fragment>)}
           </p>
         )}
-        {eyebrow && <div data-hero-item><Eyebrow tone="accent">{eyebrow}</Eyebrow></div>}
+        {eyebrow && <div><Eyebrow tone="accent">{eyebrow}</Eyebrow></div>}
         <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">{title}</h1>
-        {intro && <p data-hero-item className="mt-5 max-w-2xl text-base leading-relaxed opacity-85">{intro}</p>}
-        {actions && <div data-hero-item className="mt-8 flex flex-wrap gap-3">{actions}</div>}
+        {intro && <p className="mt-5 max-w-2xl text-base leading-relaxed opacity-85">{intro}</p>}
+        {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
         {children}
         </div>
         {image && <HeroPhoto {...image} />}
@@ -343,7 +340,7 @@ export const CourseCard = ({ course, color, icon, href, photo }) => {
   const fee = String(course.fee || '').trim();
   return (
     <article className="course-card" style={{ '--c': color }}>
-      {photo && <Photo src={photo} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="aspect-video rounded-none" />}
+      {photo && <Photo src={photo} sizes="(min-width: 1200px) 370px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="aspect-video rounded-none" />}
       <div className="course-top">
         <div className="row"><Ico name={icon} size={26} />{course.duration && <span className="meta">{course.duration}</span>}</div>
         <h3>{course.title}</h3>

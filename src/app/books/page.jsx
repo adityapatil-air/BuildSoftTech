@@ -6,6 +6,6 @@ export const metadata = {
   description: 'Contribute a chapter to an upcoming international edited book, or publish your own academic book with ISBN.',
 };
 
-export default async function Route({ searchParams }) {
-  return <Page settings={await getSettings()} topic={String(searchParams?.topic || '')} about={String(searchParams?.about || '')} />;
+export default async function Route() {
+  return <Page settings={await getSettings()} />;
 }

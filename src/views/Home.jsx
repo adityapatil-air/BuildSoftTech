@@ -2,7 +2,6 @@ import React from 'react';
 import Link from 'next/link';
 import { ButtonLink, ConsultCta, Container, Eyebrow, H2, HeroPhoto, Ico, PaperCard, Photo, Section, SectionHead } from '../components/ui';
 import { AUDIENCES, CORE_VALUES, SERVICES, WHY_US } from '../data/content';
-import VantaBg from '../components/motion/VantaBg';
 import { IJEPA } from '../data/site';
 import { cn } from '../lib/utils';
 
@@ -17,19 +16,17 @@ const Home = ({ settings, upcoming }) => {
   return (
     <div>
       {/* Hero */}
-      <section data-hero className="relative overflow-hidden border-b border-border bg-primary text-primary-foreground">
-        <VantaBg variant="home" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/60 to-primary/20" />
+      <section className="relative overflow-hidden border-b border-border bg-primary text-primary-foreground">
         <div className="hero-grid-bg relative">
           <Container className="grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-24">
             <div>
               <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.4rem]">
                 Build Skills. Advance Research. <span className="text-accent">Protect Innovation.</span>
               </h1>
-              <p data-hero-item className="mt-5 max-w-xl text-base leading-relaxed opacity-90">
+              <p className="mt-5 max-w-xl text-base leading-relaxed opacity-90">
                 BuildSoftTech is a technology training, research and innovation support platform dedicated to empowering students, researchers, faculty members and professionals through industry-oriented software training, internships, research publication assistance, patent services and academic book publishing.
               </p>
-              <div data-hero-item className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap gap-3">
                 <ButtonLink href="/training" variant="accent">Explore Our Courses</ButtonLink>
                 <ButtonLink href="/internship" variant="outline-light">Apply for Internship</ButtonLink>
                 <ButtonLink href="/research" variant="outline-light">Explore Research Services</ButtonLink>
@@ -47,7 +44,7 @@ const Home = ({ settings, upcoming }) => {
           <Container className="grid grid-cols-2 gap-6 py-10 md:grid-cols-4">
             {shownStats.map((s) => (
               <div key={s.label} className="text-center">
-                <p data-count className="font-display text-4xl font-semibold tracking-tight text-primary">{s.value}</p>
+                <p className="font-display text-4xl font-semibold tracking-tight text-primary">{s.value}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{s.label}</p>
               </div>
             ))}
@@ -61,7 +58,7 @@ const Home = ({ settings, upcoming }) => {
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {SERVICES.map((s, i) => (
             <Link key={s.title} href={s.href} className={cn('paper-card group flex flex-col overflow-hidden rounded-xl', i < 2 ? 'lg:col-span-3' : 'lg:col-span-2', i === 0 && 'sm:col-span-2')}>
-              <Photo src={s.image} alt={s.alt} sizes="(min-width: 1024px) 50vw, 100vw" className={cn('rounded-none [&_img]:transition-transform [&_img]:duration-500 group-hover:[&_img]:scale-[1.03]', i < 2 ? 'aspect-[2/1]' : 'aspect-[16/10]')} />
+              <Photo src={s.image} alt={s.alt} sizes="(min-width: 1200px) 560px, (min-width: 1024px) 50vw, 100vw" className={cn('rounded-none [&_img]:transition-transform [&_img]:duration-500 group-hover:[&_img]:scale-[1.03]', i < 2 ? 'aspect-[2/1]' : 'aspect-[16/10]')} />
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="font-display text-xl font-semibold tracking-tight text-foreground">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.text}</p>
@@ -98,7 +95,7 @@ const Home = ({ settings, upcoming }) => {
       {/* Why us */}
       <Section id="why">
         <div className="grid items-stretch gap-10 lg:grid-cols-[1fr_1.35fr] lg:gap-14">
-          <Photo src="/images/why.jpg" alt="Mentor explaining a point during a session" sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[4/3] lg:aspect-auto lg:min-h-[420px]" />
+          <Photo src="/images/why.jpg" alt="Mentor explaining a point during a session" sizes="(min-width: 1200px) 480px, (min-width: 1024px) 40vw, 100vw" className="aspect-[4/3] lg:aspect-auto lg:min-h-[420px]" />
           <div>
             <H2>Why choose BuildSoftTech?</H2>
             <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
@@ -172,7 +169,7 @@ const Home = ({ settings, upcoming }) => {
             {achievements.map((a) => (
               <div key={a.label} className="flex flex-col-reverse justify-end">
                 <dt className="mt-1 text-sm text-muted-foreground">{a.label}</dt>
-                <dd data-count className="font-display text-4xl font-semibold tracking-tight text-primary">{a.value}</dd>
+                <dd className="font-display text-4xl font-semibold tracking-tight text-primary">{a.value}</dd>
               </div>
             ))}
           </dl>

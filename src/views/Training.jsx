@@ -4,7 +4,7 @@ import EnquiryForm from '../components/EnquiryForm';
 import { ButtonLink, CheckList, Chips, CourseCard, H2, Ico, PageHero, Section, SectionHead } from '../components/ui';
 import { COLORS, COURSES, ELIGIBLE, TRAINING_INCLUDES, TRAINING_MODES, coursePhoto } from '../data/content';
 
-const Training = ({ settings, batches, course }) => {
+const Training = ({ settings, batches }) => {
   const courses = settings.courses.filter((c) => String(c.title || '').trim());
   const lectures = settings.demoLectures.filter((l) => String(l.title || '').trim());
   return (
@@ -98,7 +98,7 @@ const Training = ({ settings, batches, course }) => {
             <p className="mt-4 leading-relaxed text-muted-foreground">Tell us what you want to learn. A counsellor will call you with batch dates and fees.</p>
             <div className="mt-6"><CheckList items={['No payment needed to register', 'Ask for a live demo class', 'Weekday, weekend and fast-track batches']} /></div>
           </div>
-          <EnquiryForm key={course || 'none'} variant="demo" options={courses.map((c) => c.title)} defaults={{ topic: course }} />
+          <EnquiryForm variant="demo" options={courses.map((c) => c.title)} />
         </div>
       </Section>
     </div>

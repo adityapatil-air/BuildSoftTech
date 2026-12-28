@@ -46,7 +46,7 @@ const ChapterCall = ({ call }) => {
   );
 };
 
-const Books = ({ settings, topic, about }) => {
+const Books = ({ settings }) => {
   const calls = settings.chapterCalls.filter((c) => filled(c.title));
   const published = settings.publishedBooks.filter((b) => filled(b.title));
   const all = settings.authorBooks.filter((b) => filled(b.title));
@@ -134,7 +134,7 @@ const Books = ({ settings, topic, about }) => {
             <H2>Book enquiry</H2>
             <p className="mt-4 leading-relaxed text-muted-foreground">Submit a chapter proposal, register as an author or ask about publishing your own book.</p>
           </div>
-          <EnquiryForm key={`${topic}-${about}`} variant="book" defaults={{ topic, about }} />
+          <EnquiryForm variant="book" />
         </div>
       </Section>
     </div>

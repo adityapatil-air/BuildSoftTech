@@ -6,7 +6,6 @@ export const metadata = {
   description: 'Questions about courses, internships or research support? Call, email or send a message to BuildSoftTech, Pune.',
 };
 
-export default async function Route({ searchParams }) {
-  const settings = await getSettings();
-  return <Page settings={settings} service={String(searchParams?.service || '')} />;
+export default async function Route() {
+  return <Page settings={await getSettings()} />;
 }

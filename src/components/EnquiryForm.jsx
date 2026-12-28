@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { Suspense, useEffect, useRef } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useFormState, useFormStatus } from 'react-dom';
 import { submitEnquiry } from '../app/actions/enquiry';
 import { FORMS } from '../data/forms';
@@ -17,9 +18,7 @@ const Submit = ({ label }) => {
   return <button className="button button-primary" type="submit" disabled={pending}>{pending ? 'Sending…' : label}</button>;
 };
 
-// variant: a key of FORMS in src/data/forms.js. defaults: starting values by field name
-// ('topic', 'about', 'duration' …), used by the "Enquire" links around the site.
-const EnquiryForm = ({ variant, title, options, defaults = {} }) => {
+const Form = ({ variant, title, options, defaults = {} }) => {
   const [state, action] = useFormState(submitEnquiry, null);
   const ref = useRef(null);
   useEffect(() => { if (state?.ok) ref.current?.reset(); }, [state]);
@@ -67,5 +66,28 @@ const EnquiryForm = ({ variant, title, options, defaults = {} }) => {
     </form>
   );
 };
+
+// Starting values from the "Enquire" links around the site, e.g. /patents?about=…&type=Design.
+const fromQuery = {
+  contact: (q) => ({ topic: q.service }),
+  demo: (q) => ({ topic: q.course }),
+  internship: (q, { plans = [] }) => {
+    const chosen = String(plans.find((p) => p.name === q.plan)?.duration || '').toLowerCase();
+    const durations = FORMS.internship.fields.find((f) => f.name === 'duration').options;
+    return { topic: q.domain, duration: chosen && durations.find((d) => chosen.startsWith(d.split(' ')[0])) };
+  },
+  patent: (q) => ({ about: q.about, patent_type: q.type, topic: q.about ? 'Available opportunity' : undefined }),
+};
+
+const Prefilled = (props) => {
+  const params = useSearchParams();
+  const q = Object.fromEntries(params);
+  const defaults = fromQuery[props.variant] ? fromQuery[props.variant](q, props) : { topic: q.topic, about: q.about };
+  return <Form key={params.toString()} {...props} defaults={defaults} />;
+};
+
+// variant: a key of FORMS in src/data/forms.js. The page is cached for everyone, so the values
+// from the address are filled in by the browser; until then the plain form shows.
+const EnquiryForm = (props) => <Suspense fallback={<Form {...props} />}><Prefilled {...props} /></Suspense>;
 
 export default EnquiryForm;

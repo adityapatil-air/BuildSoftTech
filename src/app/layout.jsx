@@ -1,16 +1,15 @@
-import { Fraunces, Merriweather, Work_Sans } from 'next/font/google';
+import { Fraunces, Work_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import Header from '../components/Header';
+import PublicOnly from '../components/PublicOnly';
 import Footer from '../components/Footer';
-import SmoothScroll from '../components/motion/SmoothScroll';
-import Animations from '../components/motion/Animations';
 import { getSettings } from '../lib/store';
-import { getSession } from '../lib/session';
 
 const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap', axes: ['opsz'] });
 const workSans = Work_Sans({ subsets: ['latin'], variable: '--font-work-sans', display: 'swap' });
-// Logo lettering only.
-const merriweather = Merriweather({ subsets: ['latin'], weight: '700', variable: '--font-logo', display: 'swap' });
+// Logo lettering: Merriweather Bold (Open Font License), cut down to the letters of "BuildSoftTech".
+const logoFont = localFont({ src: './fonts/logo.woff2', weight: '700', variable: '--font-logo', display: 'swap', adjustFontFallback: 'Times New Roman' });
 
 export const metadata = {
   metadataBase: new URL('https://buildsofttechin.vercel.app'),
@@ -28,27 +27,20 @@ export const metadata = {
   robots: { index: true, follow: true },
 };
 
-export const dynamic = 'force-dynamic';
-
 export const viewport = { themeColor: '#163056', width: 'device-width', initialScale: 1 };
 
 export default async function RootLayout({ children }) {
-  const [{ contact, social, topbar }, session] = await Promise.all([getSettings(), getSession()]);
+  const { contact, social, topbar } = await getSettings();
   return (
-    <html lang="en" className={`${fraunces.variable} ${workSans.variable} ${merriweather.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${workSans.variable} ${logoFont.variable}`}>
       <body>
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <div className="flex min-h-screen flex-col bg-background text-foreground">
-          <Header
-            contact={contact}
-            topbar={topbar}
-            user={session.user ? { email: session.user.email } : null}
-            profile={session.profile ? { full_name: session.profile.full_name, role: session.profile.role } : null}
-          />
+          <PublicOnly>
+            <Header topbar={topbar} />
+          </PublicOnly>
           <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
-          <Footer contact={contact} social={social} />
-          <SmoothScroll />
-          <Animations />
+          <PublicOnly><Footer contact={contact} social={social} /></PublicOnly>
         </div>
       </body>
     </html>

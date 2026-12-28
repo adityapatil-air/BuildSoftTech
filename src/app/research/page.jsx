@@ -6,6 +6,6 @@ export const metadata = {
   description: 'Support for SCI and Scopus journals, IEEE and Springer conferences, and research collaboration, from manuscript to reviewer response.',
 };
 
-export default async function Route({ searchParams }) {
-  return <Page settings={await getSettings()} topic={String(searchParams?.topic || '')} about={String(searchParams?.about || '')} />;
+export default async function Route() {
+  return <Page settings={await getSettings()} />;
 }

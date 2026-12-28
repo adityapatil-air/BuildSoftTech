@@ -1,16 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
-import { getSession } from '../lib/session';
+import { publicRows } from '../lib/publicData';
 import { fmtDate } from '../lib/forms';
 import { Note, Section, SectionHead, Table } from './ui';
 
 // Home page "Upcoming batches" table, from the courses the admin has opened.
 const UpcomingBatches = async () => {
-  const { supabase } = await getSession();
-  const { data } = supabase
-    ? await supabase.from('courses').select('id, title, mode, duration, start_date').eq('status', 'open').order('start_date', { ascending: true, nullsFirst: false }).limit(6)
-    : { data: null };
-  const rows = data || [];
+  const rows = await publicRows('courses', 'select=id,title,mode,duration,start_date&status=eq.open&order=start_date.asc.nullslast&limit=6');
 
   return (
     <Section tone="secondary">

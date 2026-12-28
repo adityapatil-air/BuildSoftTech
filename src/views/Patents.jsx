@@ -42,7 +42,7 @@ const Certificate = ({ c }) => {
   );
 };
 
-const Patents = ({ settings, about, type }) => {
+const Patents = ({ settings }) => {
   const listed = settings.patentListings.filter((p) => filled(p.title));
   const design = listed.filter((p) => p.type === 'design');
   const utility = listed.filter((p) => p.type !== 'design');
@@ -133,7 +133,7 @@ const Patents = ({ settings, about, type }) => {
               <strong className="font-semibold">Keep your invention confidential.</strong> Do not describe how it works in this form. We sign a non-disclosure agreement (NDA) first, and only then ask for your abstract, drawings or design images.
             </Note>
           </div>
-          <EnquiryForm key={`${about}-${type}`} variant="patent" defaults={{ about, patent_type: type, topic: about ? 'Available opportunity' : undefined }} />
+          <EnquiryForm variant="patent" />
         </Container>
       </section>
     </div>

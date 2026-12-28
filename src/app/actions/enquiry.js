@@ -6,6 +6,7 @@
 // supabase/004_enquiries_public_insert.sql. Visitors can never read the table.
 import { createSupabaseAdmin, createSupabaseServer } from '../../lib/supabase/server';
 import { getSettings } from '../../lib/store';
+import { DEFAULT_SETTINGS } from '../../data/defaults';
 import { str } from '../../lib/forms';
 import { CATEGORIES, FORMS } from '../../data/forms';
 
@@ -54,7 +55,7 @@ export async function submitEnquiry(_prev, fd) {
   }
   if (error) {
     console.error('[enquiry] save failed:', error.code, error.message);
-    const { contact } = await getSettings();
+    const { contact } = await getSettings().catch(() => DEFAULT_SETTINGS);
     return { ok: false, message: `Sorry, we could not send this right now. Please email ${contact.email}${contact.phoneDisplay ? ` or call ${contact.phoneDisplay}` : ''}.` };
   }
   return { ok: true, message: `Thank you, ${row.full_name.split(' ')[0]}. Your enquiry has reached us. ${form.reply}` };

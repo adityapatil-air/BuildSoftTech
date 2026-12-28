@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, Menu, X } from 'lucide-react';
 import { cn } from '../lib/utils';
+import useMe from '../lib/useMe';
 import { Logo } from './ui';
 import { IJEPA } from '../data/site';
 
@@ -21,7 +22,8 @@ const NAV = [
   { href: '/contact', label: 'Contact' },
 ];
 
-const Header = ({ topbar, user, profile }) => {
+const Header = ({ topbar }) => {
+  const { user, profile } = useMe() || {};
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);

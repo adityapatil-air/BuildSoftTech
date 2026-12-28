@@ -1,4 +1,4 @@
-// Keeps the Supabase auth session fresh on every request and redirects signed-out visitors
+// Keeps the Supabase auth session fresh on account pages and redirects signed-out visitors
 // away from the portal and admin areas.
 import { NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
@@ -42,5 +42,6 @@ export async function middleware(request) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|icon.svg|logo.png|logo-mark.svg|images/|api/).*)'],
+  // Public pages are served from the cache without this check.
+  matcher: ['/dashboard/:path*', '/admin/:path*', '/login', '/register'],
 };

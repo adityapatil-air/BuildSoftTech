@@ -16,7 +16,7 @@ const strong = (t) => <strong className="font-semibold text-foreground">{t}</str
 const dash = (t) => String(t || '').trim() || '—';
 const enquire = (topic, about) => <ButtonLink variant="outline" className="whitespace-nowrap px-3 py-1.5 text-xs" href={`/research?topic=${encodeURIComponent(topic)}&about=${encodeURIComponent(about)}#enquiry`}>Submit paper enquiry</ButtonLink>;
 
-const Research = ({ settings, topic, about }) => {
+const Research = ({ settings }) => {
   const journals = settings.journals.filter((j) => String(j.name || '').trim());
   const conferences = settings.conferences.filter((c) => String(c.name || '').trim());
   return (
@@ -147,7 +147,7 @@ const Research = ({ settings, topic, about }) => {
             <p className="mt-4 leading-relaxed text-muted-foreground">Share your topic and what you need. We sign an NDA on request and keep your work confidential.</p>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Looking for book chapters or ISBN publishing? See <a href="/books" className="font-semibold text-primary underline underline-offset-2">Books</a>.</p>
           </div>
-          <EnquiryForm key={`${topic}-${about}`} variant="research" defaults={{ topic, about }} />
+          <EnquiryForm variant="research" />
         </div>
       </Section>
     </div>

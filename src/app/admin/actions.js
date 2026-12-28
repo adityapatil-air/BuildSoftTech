@@ -3,7 +3,7 @@
 // Admin server actions. Every write runs through the signed-in admin's Supabase session, so the
 // database row-level-security rules apply on top of the requireAdmin() check.
 import { LEAD_STATUS } from '../../lib/enquiries';
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { requireAdmin } from '../../lib/session';
 import { back, date, int, isUuid, lines, localPath, oneOf, str, url } from '../../lib/forms';
@@ -42,11 +42,13 @@ export async function saveCourse(fd) {
     const { error } = await supabase.from('courses').update(row).eq('id', id);
     if (error) fail(where, error);
     revalidatePath(`/admin/courses/${id}`);
+    revalidateTag('batches');
     back(`/admin/courses/${id}`, 'Course saved.');
   }
   const { data, error } = await supabase.from('courses').insert(row).select('id').single();
   if (error) fail(where, error);
   revalidatePath('/admin/courses');
+  revalidateTag('batches');
   back(`/admin/courses/${data.id}`, row.status === 'draft'
     ? 'Course created as a draft. Add classes and resources, then set the status to Open when students can enrol.'
     : 'Course created and visible on the website. Add classes and resources below.');
@@ -63,6 +65,7 @@ export async function deleteCourse(fd) {
   const { error } = await supabase.from('courses').delete().eq('id', id);
   if (error) fail(`/admin/courses/${id}`, error);
   revalidatePath('/admin/courses');
+  revalidateTag('batches');
   back('/admin/courses', 'Course deleted.');
 }
 
@@ -270,11 +273,13 @@ export async function saveInternship(fd) {
     const { error } = await supabase.from('internships').update(row).eq('id', id);
     if (error) fail(where, error);
     revalidatePath(where);
+    revalidateTag('batches');
     back(where, 'Internship saved.');
   }
   const { data, error } = await supabase.from('internships').insert(row).select('id').single();
   if (error) fail(where, error);
   revalidatePath('/admin/internships');
+  revalidateTag('batches');
   back(`/admin/internships/${data.id}`, row.status === 'draft' ? 'Internship created as a draft. Set the status to Open when students can apply.' : 'Internship created and open for applications.');
 }
 
@@ -284,6 +289,7 @@ export async function deleteInternship(fd) {
   const { error } = await supabase.from('internships').delete().eq('id', id);
   if (error) fail(`/admin/internships/${id}`, error);
   revalidatePath('/admin/internships');
+  revalidateTag('batches');
   back('/admin/internships', 'Internship deleted.');
 }
 

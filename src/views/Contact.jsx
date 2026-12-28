@@ -14,7 +14,7 @@ const Item = ({ icon, label, children }) => (
 
 const A = (props) => <a className="font-semibold text-primary hover:underline" {...props} />;
 
-const Contact = ({ settings, service }) => {
+const Contact = ({ settings }) => {
   const c = settings.contact;
   const wa = waLink(c.whatsapp);
   const mapQuery = c.mapQuery || c.address;
@@ -43,7 +43,7 @@ const Contact = ({ settings, service }) => {
             )}
           </div>
           <div>
-            <EnquiryForm key={service || 'none'} variant="contact" title="Send us a message" defaults={{ topic: service }} />
+            <EnquiryForm variant="contact" title="Send us a message" />
             <p className="mt-4 text-sm text-muted-foreground">To share a manuscript or invention document, email it to {c.researchEmail || c.email} after sending this form. We sign an NDA on request.</p>
           </div>
         </div>

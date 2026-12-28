@@ -3,16 +3,12 @@ import Link from 'next/link';
 import EnquiryForm from '../components/EnquiryForm';
 import { Amount, ButtonLink, CheckList, H2, Ico, PageHero, PaperCard, Section, SectionHead, StepCards } from '../components/ui';
 import { INTERNSHIP_DOMAINS, INTERNSHIP_RECEIVE, INTERNSHIP_STEPS } from '../data/content';
-import { FORMS } from '../data/forms';
 import { cn, safeUrl } from '../lib/utils';
 
-const DURATIONS = FORMS.internship.fields.find((f) => f.name === 'duration').options;
 
-const Internship = ({ settings, batches, plan, domain }) => {
+const Internship = ({ settings, batches }) => {
   const plans = settings.internshipPlans;
   const projects = settings.internshipProjects.filter((p) => String(p.title || '').trim());
-  const chosen = plans.find((p) => p.name === plan);
-  const duration = DURATIONS.find((d) => String(chosen?.duration || '').toLowerCase().startsWith(d.split(' ')[0]));
   const brochure = safeUrl(settings.downloads.internshipBrochure);
   const samples = [['Sample offer letter', settings.downloads.sampleOfferLetter], ['Sample certificate', settings.downloads.sampleCertificate]].filter(([, u]) => safeUrl(u));
   return (
@@ -100,7 +96,7 @@ const Internship = ({ settings, batches, plan, domain }) => {
             <H2>Internship registration</H2>
             <p className="mt-4 leading-relaxed text-muted-foreground">Choose your domain and duration. Seats are limited per batch so every intern gets mentor time.</p>
           </div>
-          <EnquiryForm key={`${plan}-${domain}`} variant="internship" options={INTERNSHIP_DOMAINS.map((d) => d.title)} defaults={{ topic: domain, duration }} />
+          <EnquiryForm variant="internship" options={INTERNSHIP_DOMAINS.map((d) => d.title)} plans={plans.map((p) => ({ name: p.name, duration: p.duration }))} />
         </div>
       </Section>
     </div>

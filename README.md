@@ -30,7 +30,9 @@ Setup:
 3. Register on the site, then run `update public.profiles set role = 'admin' where email = '<your email>';`.
 4. Site settings are stored in the `site_settings` table (falls back to `.data/settings.json` locally when Supabase is not configured). Saving uses the signed-in admin's own access, not the service key.
 
-API: `GET /api/settings` (public), `PUT /api/settings` (admin), `POST /auth/signout`.
+Public pages are cached and refreshed when an admin saves (tags `settings` and `batches`), or after five minutes if the database was edited directly. Do not read cookies or `searchParams` in the root layout or public pages: that turns the cache off.
+
+API: `GET /api/settings` (public), `PATCH /api/settings` (admin, `{ changes: { section: value } }`), `POST /auth/signout`.
 
 ## Testing against Supabase
 
