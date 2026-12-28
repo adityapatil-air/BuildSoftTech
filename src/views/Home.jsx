@@ -4,6 +4,7 @@ import { ButtonLink, ConsultCta, Container, Eyebrow, H2, HeroPhoto, Ico, PaperCa
 import { AUDIENCES, CORE_VALUES, SERVICES, WHY_US } from '../data/content';
 import { IJEPA } from '../data/site';
 import { cn } from '../lib/utils';
+import HeroNet from '../components/HeroNet';
 
 const initials = (name) => String(name || '').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '•';
 
@@ -17,6 +18,8 @@ const Home = ({ settings, upcoming }) => {
     <div>
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-border bg-primary text-primary-foreground">
+        <HeroNet variant="home" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/60 to-primary/20" />
         <div className="hero-grid-bg relative">
           <Container className="grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-24">
             <div>

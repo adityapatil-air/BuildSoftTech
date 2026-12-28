@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import HeroNet from './HeroNet';
 import Link from 'next/link';
 import {
   Award, BarChart3, Blocks, BookMarked, BookOpen, Brain, Briefcase, Building2, CalendarDays, Check, ChevronDown, Clock, Cloud, Code2,
@@ -145,6 +146,8 @@ export const HeroPhoto = ({ src, alt }) => (
 // Navy hero with the faint grid, used at the top of every inner page. image = { src, alt }.
 export const PageHero = ({ eyebrow, title, intro, actions, children, crumbs, image }) => (
   <section className="relative overflow-hidden border-b border-border bg-primary text-primary-foreground">
+    <HeroNet variant="page" />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/50 to-transparent" />
     <div className="hero-grid-bg relative">
       <Container className={cn('py-16 lg:py-20', image && 'grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14')}>
         <div>
