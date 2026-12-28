@@ -28,7 +28,7 @@ Setup:
 1. Create a Supabase project and run `supabase/schema.sql` in its SQL editor.
 2. Copy `.env.example` to `.env.local` and fill `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY`.
 3. Register on the site, then run `update public.profiles set role = 'admin' where email = '<your email>';`.
-4. Site settings are stored in the `site_settings` table (falls back to `.data/settings.json` locally when the service key is missing).
+4. Site settings are stored in the `site_settings` table (falls back to `.data/settings.json` locally when Supabase is not configured). Saving uses the signed-in admin's own access, not the service key.
 
 API: `GET /api/settings` (public), `PUT /api/settings` (admin), `POST /auth/signout`.
 

@@ -1,32 +1,25 @@
 // Server-side settings store. Two backends:
-//  - Supabase (REST, no SDK) when SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are set.
-//    Table: site_settings (key text primary key, value jsonb). This is what production
-//    on Vercel needs, since its filesystem does not persist between requests.
-//  - A local JSON file (.data/settings.json) otherwise — fine for development.
+//  - Supabase when NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY are set.
+//    Table: site_settings (key text primary key, value jsonb). Anyone may read it; only a
+//    signed-in admin may write (policies in supabase/schema.sql). No service key needed.
+//  - A local JSON file (.data/settings.json) otherwise, for development. Vercel's filesystem
+//    does not persist, so production needs Supabase.
 import fs from 'fs/promises';
 import path from 'path';
 import { DEFAULT_SETTINGS, mergeSettings } from '../data/defaults';
+import { SUPABASE_ANON_KEY, SUPABASE_URL, isSupabaseConfigured } from './supabase/server';
 
 const FILE = path.join(process.cwd(), '.data', 'settings.json');
 const KEY = 'site';
 
-const supabase = () => {
-  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return null;
-  return {
-    endpoint: `${url.replace(/\/$/, '')}/rest/v1/site_settings`,
-    headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-  };
-};
-
-export const storageBackend = () => (supabase() ? 'supabase' : 'file');
+export const storageBackend = () => (isSupabaseConfigured() ? 'supabase' : 'file');
 
 export async function getSettings() {
   try {
-    const sb = supabase();
-    if (sb) {
-      const res = await fetch(`${sb.endpoint}?key=eq.${KEY}&select=value`, { headers: sb.headers, cache: 'no-store' });
+    if (isSupabaseConfigured()) {
+      const res = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/site_settings?key=eq.${KEY}&select=value`, {
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }, cache: 'no-store',
+      });
       if (!res.ok) throw new Error(`Supabase read failed: ${res.status}`);
       const rows = await res.json();
       return mergeSettings(rows[0]?.value);
@@ -39,16 +32,12 @@ export async function getSettings() {
   }
 }
 
-export async function saveSettings(settings) {
+// `supabase` is the signed-in admin's client (getSession), so the database checks the role too.
+export async function saveSettings(settings, supabase) {
   const value = { ...mergeSettings(settings), updatedAt: new Date().toISOString() };
-  const sb = supabase();
-  if (sb) {
-    const res = await fetch(sb.endpoint, {
-      method: 'POST',
-      headers: { ...sb.headers, Prefer: 'resolution=merge-duplicates,return=minimal' },
-      body: JSON.stringify({ key: KEY, value }),
-    });
-    if (!res.ok) throw new Error(`Supabase write failed: ${res.status} ${await res.text()}`);
+  if (isSupabaseConfigured()) {
+    const { error } = await supabase.from('site_settings').upsert({ key: KEY, value });
+    if (error) throw new Error(`Supabase write failed: ${error.code} ${error.message}`);
     return value;
   }
   await fs.mkdir(path.dirname(FILE), { recursive: true });
