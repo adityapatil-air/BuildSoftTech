@@ -113,32 +113,17 @@ const Home = ({ settings, upcoming }) => {
         </div>
       </Section>
 
-      {/* Audience and founder */}
+      {/* Audience */}
       <Section id="audience" tone="secondary">
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <H2>Who we work with</H2>
-            <ul className="mt-6 grid gap-3">
-              {AUDIENCES.map((a) => (
-                <li key={a.text} className="flex items-center gap-4 rounded-lg border border-border bg-card px-4 py-3">
-                  <Ico name={a.icon} size={20} className="shrink-0 text-accent" />
-                  <span className="text-sm font-medium">{a.text}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <PaperCard className="flex flex-col justify-center p-8">
-            <div className="flex items-center gap-4">
-              <span className="grid h-20 w-20 shrink-0 place-items-center rounded-full bg-primary font-display text-2xl font-semibold text-primary-foreground">SS</span>
-              <div>
-                <h3 className="font-display text-2xl font-semibold tracking-tight">Prof. Sandeep Shiravale</h3>
-                <p className="mt-1 text-sm font-medium text-muted-foreground">Founder</p>
-              </div>
-            </div>
-            <blockquote className="mt-6 font-display text-xl leading-relaxed text-foreground">&ldquo;I started BuildSoftTech to give learners and researchers the practical guidance I wished I had: real skills, real projects and honest research mentoring.&rdquo;</blockquote>
-            <p className="mt-6 text-sm leading-relaxed text-muted-foreground">M.E. (Information Technology), Ph.D. research scholar. Assistant Professor since 2012, with 10 years of prior industry experience in networking. CCNA, Palo Alto Networks trainer and Fortinet certified. Research interests: blockchain, additive manufacturing and machine learning.</p>
-          </PaperCard>
-        </div>
+        <H2>Who we work with</H2>
+        <ul className="mt-8 flex flex-wrap gap-3">
+          {AUDIENCES.map((a) => (
+            <li key={a.text} className="flex grow basis-full items-center gap-4 rounded-lg border border-border bg-card px-5 py-4 sm:basis-[45%] lg:basis-[23%]">
+              <Ico name={a.icon} size={22} className="shrink-0 text-accent" />
+              <span className="text-sm font-medium">{a.text}</span>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {/* IJEPA */}
