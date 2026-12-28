@@ -25,16 +25,38 @@ export const Ico = ({ name, size = 22, className }) => {
   return <C width={size} height={size} strokeWidth={1.9} className={className} aria-hidden="true" />;
 };
 
-// Three-box mark: ink (Build), saffron (Soft), navy (Tech). onDark swaps the ink box to white.
-export const LogoMark = ({ className = 'logo-mark', onDark }) => (
-  <svg className={className} viewBox="0 0 40 40" aria-hidden="true">
-    <rect x="2" y="22" width="16" height="16" rx="4" fill={onDark ? '#ffffff' : '#1b2435'} />
-    <rect x="22" y="22" width="16" height="16" rx="4" fill={onDark ? '#8fb0e6' : '#163056'} />
-    <rect x="12" y="2" width="16" height="16" rx="4" fill="#e3942d" />
+// The client's logo (Dec 2026), redrawn as a vector: code, research and idea tiles, cropped
+// tight. Same drawing as public/logo-mark.svg and src/app/icon.svg. onDark lightens the two
+// navy tiles so they stay visible on navy backgrounds.
+export const LogoMark = ({ className = 'logo-mark', onDark }) => {
+  const ink = onDark ? '#ffffff' : '#13243c';
+  const navy = onDark ? '#a9c3ec' : '#1b3258';
+  const glyph = onDark ? '#13243c' : '#ffffff';
+  return (
+  <svg className={className} viewBox="46 37 1166 1165" aria-hidden="true">
+    <rect x="354" y="37" width="549" height="549" rx="88" fill="#e49b2b" />
+    <path d="M540 239 466 313l73 73M717 239l74 74-74 73M662 202 594 422" fill="none" stroke="#fff" strokeWidth="32" strokeLinecap="round" strokeLinejoin="round" />
+    <rect x="46" y="653" width="549" height="549" rx="88" fill={ink} />
+    <g fill={glyph}>
+      <path d="m350 755 91 88-39 37-87-85z" />
+      <path d="m310 814 73 70-10 27c-45 5-75 40-75 82l3 14c-50 12-95 28-140 49l89-98a25 25 0 1 0-15-14l-88 97c10-55 32-115 54-172 45-15 75-32 109-55z" />
+      <path fill="none" stroke={glyph} strokeWidth="19" d="M439 993a57 57 0 1 1-114 0 57 57 0 0 1 114 0z" />
+      <path fill="none" stroke={glyph} strokeWidth="32" strokeLinecap="round" d="m441 1053 37 39" />
+      <path fill="none" stroke={glyph} strokeWidth="20" d="m422 1035 18 18" />
+    </g>
+    <rect x="663" y="653" width="549" height="549" rx="88" fill={navy} />
+    <g fill={glyph}>
+      <path d="M937 818c-51 0-91 41-91 91 0 50 40 68 47 122h88c7-54 48-72 48-122 0-50-41-91-92-91z" />
+      <rect x="892" y="1043" width="89" height="20" rx="9" />
+      <path d="M900 1072h73c12 0 10 16-4 20-6 14-17 21-32 21s-26-7-32-21c-14-4-17-20-5-20z" />
+      <path fill="none" stroke={glyph} strokeWidth="18" strokeLinecap="round" d="M937 750v35M823 798l25 26M1051 798l-25 26M776 910h37M1060 910h37M848 996l-25 25M1026 996l25 25" />
+      <path fill="none" stroke={navy} strokeWidth="13" strokeLinecap="round" d="M879 908c0-34 24-58 56-58" />
+    </g>
   </svg>
-);
+  );
+};
 
-export const Logo = ({ href = '/', sub = 'Skills · Research · Innovation', onDark }) => (
+export const Logo = ({ href = '/', sub = 'Software Training · Research · Innovation', onDark }) => (
   <Link className={cn('logo', onDark && 'on-dark')} href={href} aria-label="BuildSoftTech home">
     <LogoMark onDark={onDark} />
     <span>
@@ -85,10 +107,10 @@ const isExternal = (href = '') => /^(https?:|mailto:|tel:)/.test(href);
 // variant: accent | primary | outline-light (on navy) | outline
 export const ButtonLink = ({ href, children, variant = 'primary', className, newTab }) => {
   const cls = cn(
-    'inline-flex items-center justify-center gap-1.5 rounded-md px-5 py-2.5 text-sm font-semibold transition-opacity hover:opacity-90',
+    'inline-flex items-center justify-center gap-1.5 rounded-md px-5 py-2.5 text-sm font-semibold transition hover:opacity-90',
     variant === 'accent' && 'bg-accent text-accent-foreground',
     variant === 'primary' && 'bg-primary text-primary-foreground',
-    variant === 'outline-light' && 'border border-primary-foreground/30 hover:bg-primary-foreground/10 hover:opacity-100',
+    variant === 'outline-light' && 'border border-primary-foreground/30 hover:border-accent hover:bg-accent hover:text-accent-foreground hover:opacity-100',
     variant === 'outline' && 'border border-border bg-card text-foreground hover:bg-secondary hover:opacity-100',
     className,
   );
@@ -111,14 +133,13 @@ export const Photo = ({ src, alt = '', className, sizes = '(min-width: 1024px) 5
   </div>
 );
 
-// Hero photo on the right: thin saffron outline behind, optional small second photo.
-export const HeroPhoto = ({ src, alt, inset, insetAlt = '' }) => (
-  <div data-hero-pop className={cn('relative mx-auto w-full max-w-xl lg:max-w-none', inset && 'sm:pb-10 sm:pl-10')}>
+// Hero photo on the right: thin saffron outline behind.
+export const HeroPhoto = ({ src, alt }) => (
+  <div data-hero-pop className="relative mx-auto w-full max-w-xl lg:max-w-none">
     <div className="relative">
       <span aria-hidden="true" className="absolute -right-3 -top-3 hidden h-full w-full rounded-2xl border border-accent/70 sm:block" />
       <Photo src={src} alt={alt} priority className="aspect-[4/3] rounded-2xl shadow-2xl" />
     </div>
-    {inset && <Photo src={inset} alt={insetAlt} sizes="180px" priority className="absolute bottom-0 left-0 hidden h-36 w-36 rounded-xl border-4 border-primary shadow-xl sm:block lg:h-44 lg:w-44" />}
   </div>
 );
 

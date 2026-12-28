@@ -37,7 +37,7 @@ const Home = ({ settings, upcoming }) => {
                 <ButtonLink href="/books" variant="outline-light">Explore Books</ButtonLink>
               </div>
             </div>
-            <HeroPhoto src="/images/home.jpg" alt="Students learning together with laptops" inset="/images/home-library.jpg" insetAlt="Curved library shelves" />
+            <HeroPhoto src="/images/home.jpg" alt="Students learning together with laptops" />
           </Container>
         </div>
       </section>

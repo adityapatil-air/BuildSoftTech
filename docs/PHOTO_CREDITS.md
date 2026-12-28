@@ -7,7 +7,6 @@ use, no attribution required. The original of each is at
 | File | Unsplash photo id |
 | --- | --- |
 | home | 1522202176988-66273c2fd55f |
-| home-library | 1524995997946-a1c2e315a42f |
 | training | 1531482615713-2afd69097998 |
 | internship | 1552664730-d307ca884978 |
 | research | 1456513080510-7bf3a84b82f8 |

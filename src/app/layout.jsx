@@ -1,4 +1,4 @@
-import { Fraunces, Work_Sans } from 'next/font/google';
+import { Fraunces, Merriweather, Work_Sans } from 'next/font/google';
 import './globals.css';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -9,6 +9,8 @@ import { getSession } from '../lib/session';
 
 const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', display: 'swap', axes: ['opsz'] });
 const workSans = Work_Sans({ subsets: ['latin'], variable: '--font-work-sans', display: 'swap' });
+// Logo lettering only.
+const merriweather = Merriweather({ subsets: ['latin'], weight: '700', variable: '--font-logo', display: 'swap' });
 
 export const metadata = {
   metadataBase: new URL('https://buildsofttechin.vercel.app'),
@@ -33,7 +35,7 @@ export const viewport = { themeColor: '#163056', width: 'device-width', initialS
 export default async function RootLayout({ children }) {
   const [{ contact, social, topbar }, session] = await Promise.all([getSettings(), getSession()]);
   return (
-    <html lang="en" className={`${fraunces.variable} ${workSans.variable}`}>
+    <html lang="en" className={`${fraunces.variable} ${workSans.variable} ${merriweather.variable}`}>
       <body>
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <div className="flex min-h-screen flex-col bg-background text-foreground">

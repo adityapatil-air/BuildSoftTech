@@ -4,7 +4,7 @@
 
 export const SITE = {
   name: 'BuildSoftTech',
-  tagline: 'Skills · Research · Innovation',
+  tagline: 'Software Training · Research · Innovation',
   url: 'https://buildsofttechin.vercel.app',
   email: 'info@buildsofttech.in',
   researchEmail: 'research@buildsofttech.in',

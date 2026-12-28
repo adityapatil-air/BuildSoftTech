@@ -34,7 +34,7 @@ The website has two parts:
 - Phone: +91 8149844901
 - Email: **placeholder** `info@buildsofttech.com` — the client must confirm the real address
 - Office hours shown on contact page: Mon–Sat, 10:00 AM – 6:00 PM IST
-- Logo: `public/logo.png` in the repository (round badge, "BUILD SOFTECH" with a leaf motif). Reuse this logo.
+- Logo: `public/logo.png` (full logo) and `public/logo-mark.svg` (symbol). On the site use `Logo` or `LogoMark` from `src/components/ui.jsx`.
 - Journal: IJEPA — site https://ijepa.vercel.app · submit a paper https://ijepa.vercel.app/submitform · author guidelines https://ijepa.vercel.app/author-guidelines · issues https://ijepa.vercel.app/journal-issues
 
 ### Content rules the client insists on
