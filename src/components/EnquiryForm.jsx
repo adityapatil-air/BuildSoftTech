@@ -47,7 +47,7 @@ const Form = ({ variant, title, options, defaults = {} }) => {
                 {f.options.map((o) => <option key={o}>{o}</option>)}
               </select>
             ) : (
-              <input className="form-input" id={id(f.name)} name={f.name} type={f.type || 'text'} placeholder={f.placeholder} autoComplete={f.autoComplete} defaultValue={defaults[f.name] || ''} maxLength={160} />
+              <input className="form-input" id={id(f.name)} name={f.name} type={f.type || 'text'} placeholder={f.placeholder} autoComplete={f.autoComplete} defaultValue={defaults[f.name] || ''} maxLength={f.max || 160} />
             )}
           </Field>
         ))}
@@ -61,6 +61,7 @@ const Form = ({ variant, title, options, defaults = {} }) => {
         <div className="full">
           <Submit label={form.submit} />
           {state?.message && <div className={`form-msg ${state.ok ? 'ok' : 'error'}`} role="status">{state.message}</div>}
+          {state?.whatsapp && <a href={state.whatsapp} target="_blank" rel="noreferrer" className="button mt-4 bg-[#128c4a] text-white">Send it on WhatsApp too, for a faster reply</a>}
         </div>
       </div>
     </form>

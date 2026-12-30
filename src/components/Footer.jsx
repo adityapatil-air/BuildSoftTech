@@ -27,6 +27,8 @@ const COLS = [
   {
     title: 'Research',
     links: [
+      ['/research#ijepa', 'Publish in IJEPA'],
+      ['/research#writing', 'Paper Writing Support'],
       ['/research#journal', 'SCI / Scopus Journals'],
       ['/research#conference', 'IEEE / Springer Conferences'],
       ['/research#collaboration', 'Research Collaboration'],
@@ -55,7 +57,7 @@ const Footer = ({ contact, social }) => {
   return (
     <>
       <footer className="border-t border-border bg-primary text-primary-foreground">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-5">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <Logo onDark />
             <p className="mt-4 max-w-xs text-sm leading-relaxed opacity-80">
@@ -93,12 +95,12 @@ const Footer = ({ contact, social }) => {
           ))}
         </div>
         <div className="border-t border-primary-foreground/15">
-          <p className="mx-auto max-w-6xl px-4 py-5 text-xs leading-relaxed opacity-70 sm:px-6">
+          <p className="mx-auto max-w-7xl px-4 py-5 text-xs leading-relaxed opacity-70 sm:px-6">
             <strong className="font-semibold">Disclaimer:</strong> BuildSoftTech provides guidance, training and editorial support. Acceptance is decided by journals, conferences and publishers, and patent grants by the Patent Office. Placement assistance does not guarantee employment.
           </p>
         </div>
         <div className="border-t border-primary-foreground/15">
-          <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-4 py-4 text-xs opacity-70 sm:px-6">
+          <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 py-4 text-xs opacity-70 sm:px-6">
             <span>© {new Date().getFullYear()} BuildSoftTech. All rights reserved.</span>
             <Link href="/login" className="hover:underline">Student login</Link>
           </div>

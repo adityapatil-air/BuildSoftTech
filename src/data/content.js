@@ -52,7 +52,6 @@ export const COURSES = [
   { title: 'DevOps and Cloud Computing', duration: '3–4 months', summary: 'Linux, version control, CI/CD, containers and infrastructure as code.', tags: ['Linux', 'Git', 'Jenkins', 'Docker', 'Kubernetes', 'AWS', 'Terraform'], icon: 'infinity' },
   { title: 'Python Programming', duration: '6–8 weeks', summary: 'Python fundamentals, OOP, functions, data structures, file handling, database connectivity and mini projects.', tags: ['Python', 'OOP', 'Databases', 'Mini projects'], icon: 'terminal' },
   { title: 'Full Stack Web Development with Python and Django', duration: '3 months', summary: 'Front end, back end, REST APIs, databases and deployment.', tags: ['HTML', 'CSS', 'JavaScript', 'Python', 'Django', 'REST APIs'], icon: 'globe' },
-  { title: 'Artificial Intelligence and Generative AI', duration: '3–4 months', summary: 'AI fundamentals, prompt engineering, generative AI tools and practical AI applications.', tags: ['LLMs', 'Prompt engineering', 'APIs', 'RAG'], icon: 'sparkles' },
 ];
 
 // Photo for a course card, picked from its title so courses added in admin get one too.
@@ -62,7 +61,6 @@ const COURSE_PHOTOS = [
   [/data sci|machine/i, 'data-science'],
   [/devops|cloud|aws/i, 'devops'],
   [/django|web|full.?stack/i, 'django'],
-  [/artificial|generative|\bai\b/i, 'ai'],
   [/python/i, 'python'],
 ];
 export const coursePhoto = (title) => `/images/course-${(COURSE_PHOTOS.find(([re]) => re.test(title || '')) || [0, 'django'])[1]}.jpg`;
@@ -94,30 +92,40 @@ export const TRAINING_INCLUDES = [
 /* ---------------------------------------------------------- Internship */
 
 export const INTERNSHIP_DOMAINS = [
-  { title: 'Artificial Intelligence and Machine Learning', icon: 'brain' },
   { title: 'Data Science', icon: 'flask' },
   { title: 'Data Analytics', icon: 'chart' },
   { title: 'Data Engineering', icon: 'database' },
   { title: 'Python Development', icon: 'terminal' },
   { title: 'Full Stack Web Development', icon: 'globe' },
   { title: 'DevOps and Cloud Computing', icon: 'cloud' },
-  { title: 'Blockchain Development', icon: 'blocks' },
-  { title: 'Cybersecurity', icon: 'shield' },
-  { title: 'Generative AI', icon: 'sparkles' },
 ];
 
 export const INTERNSHIP_RECEIVE = [
-  'Internship offer letter',
-  'Technical orientation and training',
-  'Practical assignments',
-  'Individual or group projects',
-  'Mentor guidance',
-  'Weekly progress reviews',
-  'Project demonstration and evaluation',
-  'Internship completion certificate',
-  'Project documentation support',
-  'Letter of recommendation for eligible performers',
+  { text: 'Internship offer letter', image: '/images/receive-offer.jpg' },
+  { text: 'Technical orientation and training', image: '/images/receive-orientation.jpg' },
+  { text: 'Practical assignments', image: '/images/service-research.jpg' },
+  { text: 'Individual or group projects', image: '/images/home.jpg' },
+  { text: 'Mentor guidance', image: '/images/training.jpg' },
+  { text: 'Weekly progress reviews', image: '/images/receive-review.jpg' },
+  { text: 'Project demonstration and evaluation', image: '/images/why.jpg' },
+  { text: 'Internship completion certificate', image: '/images/receive-certificate.jpg' },
+  { text: 'Project documentation support', image: '/images/receive-docs.jpg' },
+  { text: 'Letter of recommendation for eligible performers', image: '/images/collaboration.jpg' },
 ];
+
+// Cover for a project card, picked from its title; otherwise the photo of its domain.
+const PROJECT_PHOTOS = [
+  [/news/i, 'project-news'],
+  [/performance|marks|result/i, 'project-exam'],
+  [/exam|test|quiz/i, 'project-online'],
+  [/sales|dashboard|analytics/i, 'project-sales'],
+  [/library|book/i, 'service-books'],
+  [/ci\/cd|pipeline|deploy/i, 'project-code'],
+];
+export const projectPhoto = (p) => {
+  const hit = PROJECT_PHOTOS.find(([re]) => re.test(p.title || ''));
+  return hit ? `/images/${hit[1]}.jpg` : coursePhoto(p.domain);
+};
 
 export const INTERNSHIP_STEPS = [
   ['Apply online', 'Choose your domain'],
@@ -130,6 +138,44 @@ export const INTERNSHIP_STEPS = [
 
 /* ------------------------------------------------------------ Research */
 
+export const IJEPA_HIGHLIGHTS = [
+  'Peer-reviewed publication process',
+  'Open-access publishing',
+  'Double-blind peer review, as per journal policy',
+  'DOI for published articles, subject to registration',
+  'Multidisciplinary research coverage',
+  'Original research papers, review papers and application-oriented studies',
+  'Submissions from students, academicians and researchers',
+];
+
+export const IJEPA_AREAS = [
+  'Computer Science and Engineering', 'Artificial Intelligence and Machine Learning', 'Data Science and Big Data', 'Information Technology',
+  'Electronics and Communication', 'Internet of Things', 'Cybersecurity and Blockchain', 'Interdisciplinary Engineering Applications',
+];
+
+export const PROCEEDINGS_SERVICES = [
+  'Conference proceedings proposal evaluation',
+  'Manuscript submission coordination',
+  'Editorial and peer-review coordination',
+  'DOI and publication processing, subject to applicable arrangements',
+  'Dedicated proceedings or special-issue page',
+];
+
+export const PAPER_SERVICES = [
+  'Research topic identification and finalization',
+  'Literature survey and research gap identification',
+  'Research problem formulation',
+  'Research methodology and framework development',
+  'Algorithm development and implementation guidance',
+  'Data analysis and result interpretation',
+  'Research paper writing and manuscript structuring',
+  'Language editing and proofreading',
+  'Plagiarism checking and similarity analysis',
+  'Journal selection and publication guidance',
+  'Manuscript formatting according to journal guidelines',
+  'Submission and reviewer response assistance',
+];
+
 export const JOURNAL_CATEGORIES = [
   ['SCI / SCIE', 'Q1, Q2, Q3 and Q4'],
   ['Scopus', 'Q1, Q2, Q3 and Q4'],
@@ -141,7 +187,7 @@ export const JOURNAL_SERVICES = [
   'Journal identification and selection',
   'Scope and suitability assessment',
   'Current indexing verification',
-  'Manuscript development, editing and formatting',
+  'Manuscript formatting',
   'Similarity check report',
   'Submission assistance',
   'Reviewer comments and revision support',
@@ -262,7 +308,7 @@ export const FAQS = [
       ['Do you assist with IEEE conferences?', 'Yes, with paper formatting, similarity checks, PDF eXpress and camera-ready preparation. We are not affiliated with IEEE.'],
       ['Can faculty members participate in research collaboration?', 'Yes. Faculty, scholars and professionals can all join. Every author must make a genuine intellectual contribution.'],
       ['Is Scopus indexing guaranteed?', 'No. Indexing is decided by Scopus and can change. Check a journal’s current status in the official Scopus Sources list before you submit.'],
-      ['Can conference proceedings be submitted to IJEPA?', 'Please ask the IJEPA editorial team through ijepa.org before submitting. The editors decide, and previously published work must always be declared.'],
+      ['Can conference proceedings be submitted to IJEPA?', 'Yes. Universities, colleges and conference organisers can send a proposal from the Research page. Publication is subject to editorial approval and independent peer review, and previously published work must be declared.'],
     ],
   },
   {

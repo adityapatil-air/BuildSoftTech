@@ -13,7 +13,7 @@ import { cn, safeUrl } from '../lib/utils';
 
 const ICONS = {
   award: Award, chart: BarChart3, blocks: Blocks, bookmark: BookMarked, book: BookOpen, brain: Brain, briefcase: Briefcase,
-  building: Building2, calendar: CalendarDays, cloud: Cloud, code: Code2, database: Database, search: FileSearch,
+  building: Building2, calendar: CalendarDays, check: Check, cloud: Cloud, code: Code2, database: Database, search: FileSearch,
   flask: FlaskConical, globe: Globe, cap: GraduationCap, heart: Heart, infinity: InfinityIcon, laptop: Laptop, bulb: Lightbulb,
   lock: Lock, mail: Mail, pin: MapPin, monitor: Monitor, pen: PenLine, phone: Phone, presentation: Presentation,
   school: School, shield: ShieldCheck, sparkles: Sparkles, target: Target, terminal: Terminal, clock: Clock,
@@ -85,7 +85,7 @@ export const waLink = (number, text) => {
 };
 
 export const Container = ({ className, children }) => (
-  <div className={cn('mx-auto max-w-6xl px-4 sm:px-6', className)}>{children}</div>
+  <div className={cn('mx-auto max-w-7xl px-4 sm:px-6', className)}>{children}</div>
 );
 
 export const Eyebrow = ({ children, tone = 'muted', className }) => (
@@ -95,7 +95,7 @@ export const Eyebrow = ({ children, tone = 'muted', className }) => (
 );
 
 export const H2 = ({ children, className, id }) => (
-  <h2 id={id} className={cn('font-display text-3xl font-semibold tracking-tight sm:text-4xl', className)}>{children}</h2>
+  <h2 id={id} className={cn('font-display text-3xl font-semibold tracking-tight sm:text-[2.6rem] sm:leading-tight', className)}>{children}</h2>
 );
 
 export const H3 = ({ children, className }) => (
@@ -158,8 +158,8 @@ export const PageHero = ({ eyebrow, title, intro, actions, children, crumbs, ima
           </p>
         )}
         {eyebrow && <div><Eyebrow tone="accent">{eyebrow}</Eyebrow></div>}
-        <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">{title}</h1>
-        {intro && <p className="mt-5 max-w-2xl text-base leading-relaxed opacity-85">{intro}</p>}
+        <h1 className="mt-4 max-w-3xl font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-[3.3rem]">{title}</h1>
+        {intro && <p className="mt-5 max-w-2xl text-base leading-relaxed opacity-95">{intro}</p>}
         {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
         {children}
         </div>
@@ -176,10 +176,10 @@ export const Section = ({ children, className, id, tone }) => (
 );
 
 export const SectionHead = ({ eyebrow, title, text, id }) => (
-  <div className="max-w-3xl">
+  <div className="max-w-4xl">
     {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
     <H2 id={id} className={eyebrow ? 'mt-2' : ''}>{title}</H2>
-    {text && <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">{text}</p>}
+    {text && <p className="mt-3 text-base leading-relaxed text-muted-foreground">{text}</p>}
   </div>
 );
 
@@ -198,8 +198,8 @@ export const Pill = ({ children, className }) => (
 export const CheckList = ({ items, cols = 1, className }) => (
   <ul className={cn('grid gap-2.5', cols === 2 && 'sm:grid-cols-2', cols === 3 && 'sm:grid-cols-2 lg:grid-cols-3', className)}>
     {items.filter((t) => String(t || '').trim()).map((t, i) => (
-      <li key={`${i}-${t}`} className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
-        <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+      <li key={`${i}-${t}`} className="flex items-start gap-2.5 text-base leading-relaxed text-foreground">
+        <Check className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
         <span>{t}</span>
       </li>
     ))}
@@ -213,8 +213,8 @@ export const DotList = ({ items, className }) => (
 );
 
 export const Chips = ({ items }) => (
-  <ul className="flex flex-wrap gap-2">
-    {items.map((t) => <li key={t} className="rounded-full border border-border bg-card px-3 py-1.5 text-sm text-foreground">{t}</li>)}
+  <ul className="flex flex-wrap gap-2.5">
+    {items.map((t) => <li key={t} className="rounded-lg border border-border bg-card px-4 py-2.5 text-base font-medium text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground">{t}</li>)}
   </ul>
 );
 
@@ -287,7 +287,7 @@ export const CtaBand = ({ title, text, actions }) => (
       <Container className="flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
           <h2 className="font-display text-3xl font-semibold tracking-tight">{title}</h2>
-          {text && <p className="mt-3 text-sm leading-relaxed opacity-85 sm:text-base">{text}</p>}
+          {text && <p className="mt-3 text-sm leading-relaxed opacity-95 sm:text-base">{text}</p>}
         </div>
         {actions && <div className="flex flex-wrap gap-3">{actions}</div>}
       </Container>
@@ -297,7 +297,7 @@ export const CtaBand = ({ title, text, actions }) => (
 
 // Plain bordered notice for disclaimers and notes.
 export const Note = ({ children, tone = 'default', className }) => (
-  <div className={cn('rounded-lg border px-5 py-4 text-sm leading-relaxed', tone === 'warn' ? 'border-accent/40 bg-accent/10 text-foreground' : 'border-border bg-card text-muted-foreground', className)}>
+  <div className={cn('note rounded-lg border px-5 py-4 text-sm leading-relaxed', tone === 'warn' ? 'border-accent/40 bg-accent/10 text-foreground' : 'border-border bg-card text-muted-foreground', className)}>
     {children}
   </div>
 );

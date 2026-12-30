@@ -12,6 +12,20 @@ import { CATEGORIES, FORMS } from '../../data/forms';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// A chat with the office, already filled in, that the visitor sends with one tap.
+async function whatsappLink(row) {
+  const { contact } = await getSettings().catch(() => DEFAULT_SETTINGS);
+  const number = String(contact.whatsapp || contact.phoneLink || '').replace(/\D/g, '');
+  if (!number) return '';
+  const d = row.details;
+  const text = [
+    `New ${d.category || 'website'} enquiry`,
+    `Name: ${row.full_name}`, `Mobile: ${row.mobile}`, row.topic && `Interested in: ${row.topic}`,
+    d.duration && `Duration: ${d.duration}`, d.mode && `Mode: ${d.mode}`, d.college && `College: ${d.college}`,
+  ].filter(Boolean).join('\n');
+  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+}
+
 export async function submitEnquiry(_prev, fd) {
   // Bots fill the hidden field; pretend it worked so they move on.
   if (str(fd, 'company_website')) return { ok: true, message: 'Thank you. We will get back to you within 24 hours.' };
@@ -30,7 +44,7 @@ export async function submitEnquiry(_prev, fd) {
     message: str(fd, 'message', 3000),
     details: Object.fromEntries([
       ['category', category],
-      ...form.fields.map((f) => [f.name, str(fd, f.name, 160)]),
+      ...form.fields.map((f) => [f.name, str(fd, f.name, f.max || 160)]),
       ['consent', consent ? 'Yes' : ''],
     ].filter(([, v]) => v)),
   };
@@ -58,5 +72,5 @@ export async function submitEnquiry(_prev, fd) {
     const { contact } = await getSettings().catch(() => DEFAULT_SETTINGS);
     return { ok: false, message: `Sorry, we could not send this right now. Please email ${contact.email}${contact.phoneDisplay ? ` or call ${contact.phoneDisplay}` : ''}.` };
   }
-  return { ok: true, message: `Thank you, ${row.full_name.split(' ')[0]}. Your enquiry has reached us. ${form.reply}` };
+  return { ok: true, whatsapp: await whatsappLink(row), message: `Thank you, ${row.full_name.split(' ')[0]}. Your enquiry has reached us. ${form.reply}` };
 }

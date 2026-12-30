@@ -30,4 +30,14 @@ use, no attribution required. The original of each is at
 | course-devops | 1451187580459-43490279c0fa |
 | course-python | 1526379095098-d400fd0bf935 |
 | course-django | 1555066931-4365d14bab8c |
-| course-ai | 1677442136019-21780ecad995 |
+| graduates | 1541339907198-e08756dedf3f |
+| receive-offer | 1521791136064-7986c2920216 |
+| receive-orientation | 1524178232363-1fb2b075b655 |
+| receive-review | 1557804506-669a67965ba0 |
+| receive-certificate | 1623461487986-9400110de28e |
+| receive-docs | 1501504905252-473c47e087f8 |
+| project-exam | 1606326608606-aa0b62935f2b |
+| project-news | 1504711434969-e33886168f5c |
+| project-sales | 1504868584819-f8e8b4b6d7e3 |
+| project-online | 1516321318423-f06f85e504b3 |
+| project-code | 1461749280684-dccba630e2f6 |

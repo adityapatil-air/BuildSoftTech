@@ -23,10 +23,10 @@ const Home = ({ settings, upcoming }) => {
         <div className="hero-grid-bg relative">
           <Container className="grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-24">
             <div>
-              <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+              <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.75rem]">
                 Build Skills. Advance Research. <span className="text-accent">Protect Innovation.</span>
               </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed opacity-90">
+              <p className="mt-5 max-w-xl text-lg leading-relaxed opacity-95">
                 BuildSoftTech is a technology training, research and innovation support platform dedicated to empowering students, researchers, faculty members and professionals through industry-oriented software training, internships, research publication assistance, patent services and academic book publishing.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -115,12 +115,12 @@ const Home = ({ settings, upcoming }) => {
 
       {/* Audience */}
       <Section id="audience" tone="secondary">
-        <H2>Who we work with</H2>
-        <ul className="mt-8 flex flex-wrap gap-3">
+        <H2>Our target audience</H2>
+        <ul className="mt-8 flex flex-wrap justify-center gap-4">
           {AUDIENCES.map((a) => (
-            <li key={a.text} className="flex grow basis-full items-center gap-4 rounded-lg border border-border bg-card px-5 py-4 sm:basis-[45%] lg:basis-[23%]">
-              <Ico name={a.icon} size={22} className="shrink-0 text-accent" />
-              <span className="text-sm font-medium">{a.text}</span>
+            <li key={a.text} className="flex min-h-24 w-full items-center gap-4 rounded-lg border border-border bg-card px-5 py-4 sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]">
+              <Ico name={a.icon} size={26} className="shrink-0 text-accent" />
+              <span className="no-justify text-base font-semibold leading-snug">{a.text}</span>
             </li>
           ))}
         </ul>
@@ -134,8 +134,8 @@ const Home = ({ settings, upcoming }) => {
             <div>
               <Eyebrow tone="accent">Our journal</Eyebrow>
               <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight">Publish in our journal, IJEPA</h2>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed opacity-85">
-                Open-access, peer-reviewed international journal with double-blind review and a DOI for every article. Editorial decisions are made independently of BuildSoftTech services.
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed opacity-95">
+                Open-access, peer-reviewed international journal with double-blind review. A DOI is given to published articles, subject to registration. Editorial decisions are made independently of BuildSoftTech services.
               </p>
             </div>
             <ButtonLink href={IJEPA.url} variant="accent">Visit {IJEPA.label} ↗</ButtonLink>

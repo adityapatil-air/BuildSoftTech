@@ -33,13 +33,17 @@ export const FORMS = {
     ],
   },
   research: {
-    kind: 'contact', category: 'Research', topicLabel: 'I need help with', submit: 'Send research enquiry', messageLabel: 'About your work',
-    topics: ['Journal publication', 'Conference publication', 'Research collaboration', 'Manuscript editing and formatting', 'IJEPA journal'],
+    kind: 'contact', category: 'Research', topicLabel: 'Service', submit: 'Send research enquiry', messageLabel: 'Additional requirements',
+    topics: ['SCI/Scopus journal publication', 'IEEE conference publication', 'Scopus conference publication', 'Research paper writing', 'Research collaboration', 'IJEPA journal publication', 'Conference proceedings publication', 'Scopus-indexed book chapter'],
     reply: 'Our research team will get back to you.',
     fields: [
-      { name: 'college', label: 'College / Organisation', autoComplete: 'organization' },
+      { name: 'college', label: 'Institution', autoComplete: 'organization' },
+      { name: 'designation', label: 'Qualification / designation' },
       { name: 'domain', label: 'Research domain' },
-      { name: 'about', label: 'Paper title, journal or conference', full: true },
+      { name: 'about', label: 'Research title, journal or conference' },
+      { name: 'manuscript_status', label: 'Manuscript status', options: ['Idea stage', 'Research in progress', 'Draft ready', 'Ready to submit', 'Under revision'] },
+      { name: 'publication_category', label: 'Preferred publication category', options: ['Not sure yet', 'SCI / SCIE', 'Scopus', 'Web of Science', 'ESCI', 'Conference', 'IJEPA', 'Book chapter'] },
+      { name: 'manuscript_link', label: 'Link to manuscript (optional)', type: 'url', placeholder: 'https://drive.google.com/…', full: true, max: 500 },
     ],
   },
   patent: {

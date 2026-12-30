@@ -66,7 +66,7 @@ export const LISTS = {
   internshipProjects: {
     cols: ['domain', 'link'], filter: 'domain',
     label: 'Internship projects', icon: 'briefcase', page: '/internship#projects', item: 'project',
-    help: 'Sample projects on the Internship page. Add a demonstration link when a completed project can be shown.',
+    help: 'Projects on the Internship page. Add a demonstration link when a completed project can be shown.',
     fields: [{ k: 'domain', label: 'Domain' }, { k: 'title', label: 'Project title' }, { k: 'description', label: 'Short description' }, { k: 'link', label: 'Demonstration link', hint: LINK }],
   },
   journals: {

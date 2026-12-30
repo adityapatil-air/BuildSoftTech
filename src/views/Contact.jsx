@@ -7,7 +7,7 @@ const Item = ({ icon, label, children }) => (
     <IconTile name={icon} />
     <div className="min-w-0">
       <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
-      <div className="mt-1 break-words text-sm leading-relaxed text-foreground">{children}</div>
+      <div className="justify mt-1 break-words text-sm leading-relaxed text-foreground">{children}</div>
     </div>
   </PaperCard>
 );

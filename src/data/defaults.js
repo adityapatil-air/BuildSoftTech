@@ -25,8 +25,8 @@ export const DEFAULT_SETTINGS = {
   topbar: { pill: 'New', text: 'Weekend batches open', linkLabel: 'Enrol now', link: '/training' },
   // Counts shown under the home page hero. Replace with real numbers when available.
   stats: [
-    { value: '7', label: 'Job-ready courses' },
-    { value: '10', label: 'Internship domains' },
+    { value: '6', label: 'Job-ready courses' },
+    { value: '6', label: 'Internship domains' },
     { value: '45+', label: 'Day internships' },
     { value: '20+ yrs', label: 'Team experience' },
   ],
@@ -45,8 +45,6 @@ export const DEFAULT_SETTINGS = {
     { course: 'DevOps', title: 'Docker Fundamentals', duration: '', description: 'Images, containers and running your first one.', videoUrl: '' },
     { course: 'Django', title: 'Introduction to Django', duration: '', description: 'How a Django project is put together.', videoUrl: '' },
     { course: 'Django', title: 'Creating First Web Application', duration: '', description: 'From an empty folder to a working page.', videoUrl: '' },
-    { course: 'Generative AI', title: 'Introduction to Generative AI', duration: '', description: 'What large language models can and cannot do.', videoUrl: '' },
-    { course: 'Generative AI', title: 'Building an AI Application', duration: '', description: 'Connect a language model to a simple app.', videoUrl: '' },
   ],
   internshipPlans: [
     { name: 'Short-term', duration: '45 days', fee: '', features: ['Training', '1 project', 'Completion certificate'], featured: false },
@@ -54,15 +52,13 @@ export const DEFAULT_SETTINGS = {
     { name: 'Advanced', duration: '3 months', fee: '', features: ['Training', 'Industry-level project', 'Certificate and recommendation letter on merit', 'Interview preparation'], featured: false },
     { name: 'Extended', duration: '6 months', fee: '', features: ['Training', 'Industry-level project', 'Certificate and recommendation letter on merit', 'Interview preparation'], featured: false },
   ],
-  // Sample projects on /internship. Add a demo link once a completed project can be shown.
+  // Projects on /internship. Add a demo link once a completed project can be shown.
   internshipProjects: [
     { domain: 'Data Science', title: 'Student Performance Prediction', description: 'Predict results from attendance and marks.', link: '' },
-    { domain: 'Machine Learning', title: 'Fake News Detection', description: 'Classify news articles with a text model.', link: '' },
+    { domain: 'Data Science', title: 'Fake News Detection', description: 'Classify news articles as real or fake.', link: '' },
     { domain: 'Data Analytics', title: 'Sales Analytics Dashboard', description: 'Track sales by region, product and month.', link: '' },
     { domain: 'Python', title: 'Library Management System', description: 'Issue, return and search books.', link: '' },
     { domain: 'Django', title: 'Online Examination Portal', description: 'Timed tests with automatic scoring.', link: '' },
-    { domain: 'AI', title: 'AI-Based Student Assistant', description: 'Answer questions from course notes.', link: '' },
-    { domain: 'Blockchain', title: 'Certificate Verification System', description: 'Check that a certificate is genuine.', link: '' },
     { domain: 'DevOps', title: 'Automated CI/CD Pipeline', description: 'Test and deploy an app on every change.', link: '' },
   ],
   // Files offered on the website, as links (Google Drive, Dropbox …). Empty = button not shown.
@@ -150,6 +146,15 @@ const tidy = (rows) => rows.map((r) => (SAMPLE.test(r?.title || '')
   ? { ...r, title: r.title.replace(SAMPLE, ''), hidden: r.hidden ?? true, ...(/^SAMPLE-/i.test(r.applicationNo || '') ? { applicationNo: '' } : {}) }
   : r));
 
+// Built-in entries the client dropped in Dec 2026 (AI, blockchain) may still be in a saved copy.
+// Only these exact titles go, so anything an admin adds later is kept.
+const RETIRED = ['Artificial Intelligence and Generative AI', 'Introduction to Generative AI', 'Building an AI Application', 'AI-Based Student Assistant', 'Certificate Verification System'];
+const current = (rows) => rows.filter((r) => !RETIRED.includes(r?.title)).map((r) => {
+  if (r?.domain === 'Machine Learning' && r.title === 'Fake News Detection') return { ...r, domain: 'Data Science', description: 'Classify news articles as real or fake.' };
+  if ((r?.label === 'Job-ready courses' && r.value === '7') || (r?.label === 'Internship domains' && r.value === '10')) return { ...r, value: '6' };
+  return r;
+});
+
 // What visitors get: every list without the rows an admin has hidden.
 export const publicSettings = (settings) => Object.fromEntries(
   Object.entries(settings).map(([k, v]) => [k, Array.isArray(v) ? v.filter((r) => !r?.hidden) : v]),
@@ -172,13 +177,15 @@ export function mergeSettings(saved) {
     contact,
     social: { ...DEFAULT_SETTINGS.social, ...(saved.social || {}) },
     topbar: { ...DEFAULT_SETTINGS.topbar, ...(saved.topbar || {}) },
-    stats: list(saved, 'stats'),
-    courses: filled(saved, 'courses'),
+    stats: current(list(saved, 'stats')),
+    courses: current(filled(saved, 'courses')),
     internshipPlans: filled(saved, 'internshipPlans'),
     researchPackages: filled(saved, 'researchPackages'),
     patentPlans: filled(saved, 'patentPlans'),
     testimonials: list(saved, 'testimonials'),
-    ...Object.fromEntries(['demoLectures', 'internshipProjects', 'journals', 'conferences', 'patentFees', 'patentCertificates', 'chapterCalls', 'publishedBooks', 'achievements'].map((k) => [k, list(saved, k)])),
+    ...Object.fromEntries(['journals', 'conferences', 'patentFees', 'patentCertificates', 'chapterCalls', 'publishedBooks', 'achievements'].map((k) => [k, list(saved, k)])),
+    demoLectures: current(list(saved, 'demoLectures')),
+    internshipProjects: current(list(saved, 'internshipProjects')),
     downloads: { ...DEFAULT_SETTINGS.downloads, ...(saved.downloads || {}) },
     authorBooks: tidy(list(saved, 'authorBooks')),
     patentListings: tidy(list(saved, 'patentListings')),
