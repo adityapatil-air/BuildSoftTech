@@ -245,6 +245,14 @@ export const PATENT_STATUS = { available: 'Available', reserved: 'Reserved', pro
 export const patentStatus = (s) => (s === 'sold' ? 'closed' : PATENT_STATUS[s] ? s : 'available');
 // A patent's member places: members = [{ price, taken }], first member first.
 export const openPlaces = (row) => (row.members || []).flatMap((m, i) => (m.taken ? [] : [i + 1]));
+// Place numbers for the table: runs of three or more are shortened, e.g. "1 to 7" or "1, 2, 4 to 6".
+export const placeNumbers = (nums) => {
+  const runs = [];
+  nums.forEach((n) => { const last = runs[runs.length - 1]; if (last && last[1] === n - 1) last[1] = n; else runs.push([n, n]); });
+  return runs.map(([a, b]) => (a === b ? a : b - a === 1 ? `${a}, ${b}` : `${a} to ${b}`)).join(', ');
+};
+// Starting prices for a patent whose places were never edited: 1st ₹ 10,000 down to 10th ₹ 1,000.
+export const defaultMembers = () => Array.from({ length: 10 }, (_, i) => ({ price: `₹ ${10 - i},000`, taken: false }));
 export const ordinal = (n) => `${n}${[11, 12, 13].includes(n % 100) ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'}`;
 
 export const PATENT_STEPS = [

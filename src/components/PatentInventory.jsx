@@ -2,30 +2,29 @@
 
 import React, { Fragment, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { ButtonLink } from './ui';
-import { PATENT_STATUS, openPlaces, ordinal, patentStatus } from '../data/content';
+import { PATENT_STATUS, openPlaces, ordinal, patentStatus, placeNumbers } from '../data/content';
 import { cn } from '../lib/utils';
 
 const has = (v) => String(v || '').trim();
 const FILTERS = { all: 'All', open: 'Available', full: 'Not available' };
 const isOpen = (r) => !['closed', 'reserved'].includes(patentStatus(r.status)) && (!r.members.length || openPlaces(r).length > 0);
 
-// "1, 2, 6, 7 available" when member places are set, otherwise the patent's own status.
+// "1, 2, 6" or "1 to 7" when member places are set, otherwise the patent's own status.
 const availability = (r) => {
   const s = patentStatus(r.status);
   if (!r.members.length || ['closed', 'reserved'].includes(s)) return PATENT_STATUS[s];
   const open = openPlaces(r);
-  return open.length ? `${open.join(', ')} available` : 'All places filled';
+  return open.length ? placeNumbers(open) : 'All places filled';
 };
 
 const Badge = ({ on, children }) => <span className={cn('inline-block rounded-full px-3 py-1 text-sm font-semibold leading-snug', on ? 'bg-accent text-accent-foreground' : 'bg-secondary text-secondary-foreground')}>{children}</span>;
 
-const Places = ({ row, design }) => {
+const Places = ({ row }) => {
   const closed = !isOpen(row);
   return (
     <div className="max-w-xl">
       {row.arrangement && <p className="no-justify mb-3 text-sm text-muted-foreground">Offered as: {row.arrangement}</p>}
-      {row.members.length === 0 ? <p className="no-justify text-base">Member places and prices are not listed yet. Please ask us.</p> : (
+      {row.members.length === 0 ? <p className="no-justify text-base">Member places and prices are not listed yet.</p> : (
         <table className="w-full border-collapse overflow-hidden rounded-lg border border-border bg-card text-base">
           <thead><tr className="bg-primary text-left text-sm text-primary-foreground"><th className="px-4 py-2.5 font-semibold">Member</th><th className="px-4 py-2.5 font-semibold">Price</th></tr></thead>
           <tbody className="divide-y divide-border">
@@ -41,7 +40,6 @@ const Places = ({ row, design }) => {
           </tbody>
         </table>
       )}
-      {!closed && <ButtonLink className="mt-4" href={`/patents?about=${encodeURIComponent(row.title)}&type=${design ? 'Design' : 'Utility'}#enquiry`}>Ask about this {design ? 'design' : 'patent'}</ButtonLink>}
     </div>
   );
 };
@@ -101,7 +99,7 @@ const PatentInventory = ({ rows, kind }) => {
                         <td className="hidden px-4 py-3.5 text-muted-foreground md:table-cell">{has(r.field) || '—'}</td>
                         <td className="px-4 py-3.5"><Badge on={isOpen(r)}>{availability(r)}</Badge></td>
                       </tr>
-                      {open && <tr id={`${kind}-places-${i}`} className="bg-secondary/60"><td colSpan={4} className="px-4 pb-5 pt-1 sm:pl-24"><Places row={r} design={design} /></td></tr>}
+                      {open && <tr id={`${kind}-places-${i}`} className="bg-secondary/60"><td colSpan={4} className="px-4 pb-5 pt-1 sm:pl-24"><Places row={r} /></td></tr>}
                     </Fragment>
                   );
                 })}

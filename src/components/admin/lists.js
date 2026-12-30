@@ -1,6 +1,6 @@
 // Admin-editable lists that share one table and editor (ListManager.jsx, RowEditor.jsx). To add a list: give it a
 // default in src/data/defaults.js, describe it here, and use it on a page.
-import { CERTIFICATE_LABELS, PATENT_STATUS } from '../../data/content';
+import { CERTIFICATE_LABELS, PATENT_STATUS, defaultMembers } from '../../data/content';
 
 const LINK = 'Full address starting with https://';
 const opts = (o) => Object.entries(o).map(([value, label]) => ({ value, label }));
@@ -99,7 +99,7 @@ export const LISTS = {
       { k: 'type', label: 'Type', options: opts({ utility: 'Utility patent', design: 'Design' }) }, { k: 'status', label: 'Availability', options: opts(PATENT_STATUS), alias: { open: 'available', sold: 'closed' } },
       { k: 'field', label: 'Field / product category' },
       { k: 'arrangement', label: 'What is offered', options: [{ value: '', label: 'Not stated' }, ...same(['Licensing', 'Assignment', 'Co-inventorship (genuine contribution)', 'New independent application'])] },
-      { k: 'members', label: 'Member places and prices', members: true, max: 10, full: true, hint: 'Untick “Available” when a place is filled. An empty price shows “On request”.' },
+      { k: 'members', label: 'Member places and prices', members: true, max: 10, def: defaultMembers, full: true, hint: 'Untick “Available” when a place is filled. An empty price shows “On request”.' },
     ],
   },
   patentFees: {

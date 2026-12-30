@@ -5,7 +5,7 @@
 // SETTINGS_VERSION 2 = the Nov 2026 redesign. Settings saved by the earlier design (no
 // version) had a different shape, so only their contact details are carried over.
 import { SITE } from './site';
-import { COURSES } from './content';
+import { COURSES, defaultMembers } from './content';
 
 export const SETTINGS_VERSION = 2;
 
@@ -155,6 +155,9 @@ const current = (rows) => rows.filter((r) => !RETIRED.includes(r?.title)).map((r
   return r;
 });
 
+// Every patent has ten member places; the starting prices stay until an admin saves others.
+const withMembers = (rows) => rows.map((r) => (Array.isArray(r.members) ? r : { ...r, members: defaultMembers() }));
+
 // What visitors get: every list without the rows an admin has hidden.
 export const publicSettings = (settings) => Object.fromEntries(
   Object.entries(settings).map(([k, v]) => [k, Array.isArray(v) ? v.filter((r) => !r?.hidden) : v]),
@@ -188,7 +191,7 @@ export function mergeSettings(saved) {
     internshipProjects: current(list(saved, 'internshipProjects')),
     downloads: { ...DEFAULT_SETTINGS.downloads, ...(saved.downloads || {}) },
     authorBooks: tidy(list(saved, 'authorBooks')),
-    patentListings: tidy(list(saved, 'patentListings')),
+    patentListings: withMembers(tidy(list(saved, 'patentListings'))),
     updatedAt: saved.updatedAt || null,
   };
 }

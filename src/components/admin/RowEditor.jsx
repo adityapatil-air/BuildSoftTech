@@ -5,7 +5,7 @@ import { Plus, X } from 'lucide-react';
 import { ordinal } from '../../data/content';
 import useLeaveWarning from './useLeaveWarning';
 
-const blank = (fields) => Object.fromEntries(fields.map((f) => [f.k, f.lines || f.tags || f.members ? [] : f.check ? false : f.def ?? (f.options ? f.options[0].value : '')]));
+const blank = (fields) => Object.fromEntries(fields.map((f) => [f.k, f.members ? f.def() : f.lines || f.tags ? [] : f.check ? false : f.def ?? (f.options ? f.options[0].value : '')]));
 const isList = (f) => f.lines || f.tags;
 
 // While typing, list fields are plain text so Enter and commas work; they become arrays on save.
