@@ -25,7 +25,7 @@ const CACHED = { next: { tags: [TAG], revalidate: 300 } };
 export async function readSettings(cache = { cache: 'no-store' }) {
   if (isSupabaseConfigured()) {
     const res = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/site_settings?key=eq.${KEY}&select=value`, {
-      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` }, ...cache,
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'x-build': process.env.BUILD_STAMP }, ...cache,
     });
     if (!res.ok) throw new Error(`Supabase read failed: ${res.status}`);
     const rows = await res.json();

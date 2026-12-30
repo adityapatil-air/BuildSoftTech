@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // New for every build. Sent with the cached database reads, so a publish never starts from
+  // the copy an earlier build left behind (which hid recent admin edits for a few minutes).
+  env: { BUILD_STAMP: String(Date.now()) },
   // Photos never change under the same name, so keep resized copies for a month.
   images: { minimumCacheTTL: 2592000 },
   // Pages from earlier versions of the site, sent to where that content lives now.

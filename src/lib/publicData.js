@@ -6,7 +6,7 @@ export async function publicRows(table, query) {
   if (!isSupabaseConfigured()) return [];
   try {
     const res = await fetch(`${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/${table}?${query}`, {
-      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'x-build': process.env.BUILD_STAMP },
       next: { tags: ['batches'], revalidate: 300 },
     });
     if (!res.ok) throw new Error(String(res.status));
