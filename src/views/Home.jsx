@@ -85,7 +85,7 @@ const Home = ({ settings, upcoming }) => {
             <p className="mt-3 leading-relaxed text-muted-foreground">Our focus is on quality, transparency, innovation and professional guidance.</p>
           </div>
         </div>
-        <dl className="mt-12 grid gap-x-8 gap-y-6 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-5">
+        <dl className="mt-12 grid gap-x-8 gap-y-6 border-t border-foreground/55 pt-8 sm:grid-cols-2 lg:grid-cols-5">
           {CORE_VALUES.map((v) => (
             <div key={v.title}>
               <dt className="font-display text-lg font-semibold tracking-tight">{v.title}</dt>
@@ -120,7 +120,7 @@ const Home = ({ settings, upcoming }) => {
           {AUDIENCES.map((a) => (
             <li key={a.text} className="flex min-h-24 w-full items-center gap-4 rounded-lg border border-border bg-card px-5 py-4 sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]">
               <Ico name={a.icon} size={26} className="shrink-0 text-accent" />
-              <span className="no-justify text-base font-semibold leading-snug">{a.text}</span>
+              <span className="no-justify text-base font-medium leading-snug">{a.text}</span>
             </li>
           ))}
         </ul>

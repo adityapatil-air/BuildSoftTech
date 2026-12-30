@@ -30,7 +30,6 @@ use, no attribution required. The original of each is at
 | course-devops | 1451187580459-43490279c0fa |
 | course-python | 1526379095098-d400fd0bf935 |
 | course-django | 1555066931-4365d14bab8c |
-| graduates | 1541339907198-e08756dedf3f |
 | receive-offer | 1521791136064-7986c2920216 |
 | receive-orientation | 1524178232363-1fb2b075b655 |
 | receive-review | 1557804506-669a67965ba0 |

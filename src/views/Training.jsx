@@ -24,7 +24,7 @@ const Training = ({ settings, batches }) => {
             <p className="mt-4 leading-relaxed text-muted-foreground">Our training programs focus on practical implementation, industry-relevant tools, real-world projects and interview preparation to help learners develop the technical skills required to enter the IT industry.</p>
             <h3 className="mb-3 mt-8 font-display text-lg font-semibold tracking-tight">Who can join</h3>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {ELIGIBLE.map((t) => <li key={t} className="grid min-h-16 place-items-center rounded-lg border border-border bg-card px-3 py-3 text-center text-lg font-semibold transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground">{t}</li>)}
+              {ELIGIBLE.map((t) => <li key={t} className="grid min-h-16 place-items-center rounded-lg border border-border bg-card px-3 py-3 text-center text-base font-medium transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground">{t}</li>)}
             </ul>
           </div>
           <div>

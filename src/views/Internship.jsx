@@ -59,19 +59,8 @@ const Internship = ({ settings, batches }) => {
       {batches}
 
       <Section>
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-          <H2>What students receive</H2>
-          <p className="text-base">Already have a certificate? <a href="/certificates" className="font-semibold text-primary underline underline-offset-2">Verify it here</a></p>
-        </div>
-        <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-5 lg:gap-5">
-          {INTERNSHIP_RECEIVE.map((r) => (
-            <li key={r.text} className="paper-card group flex flex-col overflow-hidden rounded-xl">
-              <Photo src={r.image} sizes="(min-width: 1024px) 240px, 50vw" className="aspect-[16/10] rounded-none [&_img]:transition-transform [&_img]:duration-500 group-hover:[&_img]:scale-[1.05]" />
-              <span className="no-justify flex-1 p-4 text-base font-semibold leading-snug">{r.text}</span>
-            </li>
-          ))}
-        </ul>
-        {samples.length > 0 && <div className="mt-6 flex flex-wrap gap-3">{samples.map(([label, u]) => <ButtonLink key={label} href={safeUrl(u)} variant="outline">{label}</ButtonLink>)}</div>}
+        <SectionHead title="Your internship roadmap" text="Six steps, from your application to your certificate." />
+        <div className="mt-10"><Roadmap steps={INTERNSHIP_STEPS} /></div>
       </Section>
 
       {projects.length > 0 && (
@@ -94,8 +83,19 @@ const Internship = ({ settings, batches }) => {
       )}
 
       <Section>
-        <SectionHead title="Your internship roadmap" text="Six steps, from your application to your certificate." />
-        <div className="mt-10"><Roadmap steps={INTERNSHIP_STEPS} /></div>
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+          <H2>What students receive</H2>
+          <p className="text-base">Already have a certificate? <a href="/certificates" className="font-semibold text-primary underline underline-offset-2">Verify it here</a></p>
+        </div>
+        <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-5 lg:gap-5">
+          {INTERNSHIP_RECEIVE.map((r) => (
+            <li key={r.text} className="paper-card group flex flex-col overflow-hidden rounded-xl">
+              <Photo src={r.image} sizes="(min-width: 1024px) 240px, 50vw" className="aspect-[16/10] rounded-none [&_img]:transition-transform [&_img]:duration-500 group-hover:[&_img]:scale-[1.05]" />
+              <span className="no-justify flex-1 p-4 text-base font-medium leading-snug">{r.text}</span>
+            </li>
+          ))}
+        </ul>
+        {samples.length > 0 && <div className="mt-6 flex flex-wrap gap-3">{samples.map(([label, u]) => <ButtonLink key={label} href={safeUrl(u)} variant="outline">{label}</ButtonLink>)}</div>}
       </Section>
 
       <Section id="apply" tone="secondary">
