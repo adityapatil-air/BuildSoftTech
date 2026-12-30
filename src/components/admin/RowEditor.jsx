@@ -12,7 +12,8 @@ const isList = (f) => f.lines || f.tags;
 const toDraft = (row, fields) => ({ ...row, ...Object.fromEntries(fields.filter(isList).map((f) => [f.k, (row[f.k] || []).map((x) => String(x).trim()).filter(Boolean).join(f.lines ? '\n' : ', ')])) });
 const toRow = (draft, fields) => ({ ...draft, ...Object.fromEntries(fields.filter(isList).map((f) => [f.k, draft[f.k].split(f.lines ? '\n' : ',').map((x) => x.trim()).filter(Boolean)])) });
 
-// Numbered member places, each with a price and an Available tick.
+// Numbered member places, each with a price and an Available tick. Only the last place can be
+// removed, so the others always keep their number.
 const Members = ({ field, value, onChange }) => {
   const rows = Array.isArray(value) ? value : [];
   const patch = (i, p) => onChange(rows.map((m, j) => (j === i ? { ...m, ...p } : m)));
@@ -21,19 +22,17 @@ const Members = ({ field, value, onChange }) => {
     <fieldset className="form-group is-full members-field">
       <legend>{field.label}</legend>
       {rows.map((m, i) => (
-        <div key={i} className="member-row">
+        <div key={i} className={`member-row${m.taken ? ' is-taken' : ''}`}>
           <span>{ordinal(i + 1)}</span>
           <input className="form-input" aria-label={`Price of the ${ordinal(i + 1)} member place`} placeholder="₹ 10,000" value={m.price || ''} onChange={(e) => patch(i, { price: e.target.value })} />
           <label className="admin-check"><input type="checkbox" checked={!m.taken} onChange={(e) => patch(i, { taken: !e.target.checked })} /> Available</label>
-          <button type="button" className="admin-icon-btn is-danger" aria-label={`Remove the ${ordinal(i + 1)} member place`} title="Remove" onClick={() => onChange(rows.filter((_, j) => j !== i))}><X size={14} /></button>
         </div>
       ))}
-      {rows.length < field.max && (
-        <div className="row-actions">
-          <button type="button" className="button button-light button-small" onClick={() => add(1)}><Plus size={14} /> Add place</button>
-          {rows.length === 0 && <button type="button" className="button button-light button-small" onClick={() => add(field.max)}>Add {field.max} places</button>}
-        </div>
-      )}
+      <div className="row-actions">
+        {rows.length < field.max && <button type="button" className="button button-light button-small" onClick={() => add(1)}><Plus size={14} /> Add {ordinal(rows.length + 1)} place</button>}
+        {rows.length < field.max && <button type="button" className="button button-light button-small" onClick={() => onChange(field.def())}>Reset to {field.max} places</button>}
+        {rows.length > 0 && <button type="button" className="button button-light button-small" onClick={() => onChange(rows.slice(0, -1))}><X size={14} /> Remove {ordinal(rows.length)} place</button>}
+      </div>
       <div className="form-hint">{field.hint}</div>
     </fieldset>
   );

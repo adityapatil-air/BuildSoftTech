@@ -99,7 +99,7 @@ export const LISTS = {
       { k: 'type', label: 'Type', options: opts({ utility: 'Utility patent', design: 'Design' }) }, { k: 'status', label: 'Availability', options: opts(PATENT_STATUS), alias: { open: 'available', sold: 'closed' } },
       { k: 'field', label: 'Field / product category' },
       { k: 'arrangement', label: 'What is offered', options: [{ value: '', label: 'Not stated' }, ...same(['Licensing', 'Assignment', 'Co-inventorship (genuine contribution)', 'New independent application'])] },
-      { k: 'members', label: 'Member places and prices', members: true, max: 10, def: defaultMembers, full: true, hint: 'Untick “Available” when a place is filled. An empty price shows “On request”.' },
+      { k: 'members', label: 'Member places and prices', members: true, max: 10, def: defaultMembers, full: true, hint: 'Untick “Available” when a place is filled: the others keep their number, and the website skips it. An empty price shows “On request”.' },
     ],
   },
   patentFees: {
