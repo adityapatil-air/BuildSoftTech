@@ -86,7 +86,7 @@ export const TRAINING_INCLUDES = [
   'Technical mock interviews',
   'HR interview preparation',
   'Placement assistance and interview opportunities where available',
-  'Course completion certificate with verification facility',
+  'Course completion certificate',
 ];
 
 /* ---------------------------------------------------------- Internship */
@@ -133,7 +133,7 @@ export const INTERNSHIP_STEPS = [
   ['Offer letter', 'Onboarding kit'],
   ['Learn and build', 'Weekly tasks and reviews'],
   ['Final review', 'Project demonstration'],
-  ['Certificate', 'With verification ID'],
+  ['Certificate', 'On completion'],
 ];
 
 /* ------------------------------------------------------------ Research */

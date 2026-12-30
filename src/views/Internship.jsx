@@ -83,10 +83,7 @@ const Internship = ({ settings, batches }) => {
       )}
 
       <Section>
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
-          <H2>What students receive</H2>
-          <p className="text-base">Already have a certificate? <a href="/certificates" className="font-semibold text-primary underline underline-offset-2">Verify it here</a></p>
-        </div>
+        <H2>What students receive</H2>
         <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-5 lg:gap-5">
           {INTERNSHIP_RECEIVE.map((r) => (
             <li key={r.text} className="paper-card group flex flex-col overflow-hidden rounded-xl">

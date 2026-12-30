@@ -46,7 +46,6 @@ const COLS = [
       ['/policies#privacy', 'Privacy Policy'],
       ['/policies#refund', 'Refund & Cancellation'],
       ['/policies#terms', 'Terms & Conditions'],
-      ['/certificates', 'Verify a certificate'],
     ],
   },
 ];
