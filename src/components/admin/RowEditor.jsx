@@ -1,15 +1,43 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
+import { ordinal } from '../../data/content';
 import useLeaveWarning from './useLeaveWarning';
 
-const blank = (fields) => Object.fromEntries(fields.map((f) => [f.k, f.lines || f.tags ? [] : f.check ? false : f.def ?? (f.options ? f.options[0].value : '')]));
+const blank = (fields) => Object.fromEntries(fields.map((f) => [f.k, f.lines || f.tags || f.members ? [] : f.check ? false : f.def ?? (f.options ? f.options[0].value : '')]));
 const isList = (f) => f.lines || f.tags;
 
 // While typing, list fields are plain text so Enter and commas work; they become arrays on save.
 const toDraft = (row, fields) => ({ ...row, ...Object.fromEntries(fields.filter(isList).map((f) => [f.k, (row[f.k] || []).map((x) => String(x).trim()).filter(Boolean).join(f.lines ? '\n' : ', ')])) });
 const toRow = (draft, fields) => ({ ...draft, ...Object.fromEntries(fields.filter(isList).map((f) => [f.k, draft[f.k].split(f.lines ? '\n' : ',').map((x) => x.trim()).filter(Boolean)])) });
+
+// Numbered member places, each with a price and an Available tick.
+const Members = ({ field, value, onChange }) => {
+  const rows = Array.isArray(value) ? value : [];
+  const patch = (i, p) => onChange(rows.map((m, j) => (j === i ? { ...m, ...p } : m)));
+  const add = (n) => onChange([...rows, ...Array.from({ length: n }, () => ({ price: '', taken: false }))]);
+  return (
+    <fieldset className="form-group is-full members-field">
+      <legend>{field.label}</legend>
+      {rows.map((m, i) => (
+        <div key={i} className="member-row">
+          <span>{ordinal(i + 1)}</span>
+          <input className="form-input" aria-label={`Price of the ${ordinal(i + 1)} member place`} placeholder="₹ 10,000" value={m.price || ''} onChange={(e) => patch(i, { price: e.target.value })} />
+          <label className="admin-check"><input type="checkbox" checked={!m.taken} onChange={(e) => patch(i, { taken: !e.target.checked })} /> Available</label>
+          <button type="button" className="admin-icon-btn is-danger" aria-label={`Remove the ${ordinal(i + 1)} member place`} title="Remove" onClick={() => onChange(rows.filter((_, j) => j !== i))}><X size={14} /></button>
+        </div>
+      ))}
+      {rows.length < field.max && (
+        <div className="row-actions">
+          <button type="button" className="button button-light button-small" onClick={() => add(1)}><Plus size={14} /> Add place</button>
+          {rows.length === 0 && <button type="button" className="button button-light button-small" onClick={() => add(field.max)}>Add {field.max} places</button>}
+        </div>
+      )}
+      <div className="form-hint">{field.hint}</div>
+    </fieldset>
+  );
+};
 
 // Side panel for one row. onSave(row, position, goNext) resolves when stored and throws on failure.
 export default function RowEditor({ list, row, index, total, hasNext, onSave, onClose }) {
@@ -62,6 +90,7 @@ export default function RowEditor({ list, row, index, total, hasNext, onSave, on
             {list.fields.map((f) => {
               const id = `row-${f.k}`;
               const value = f.alias?.[draft[f.k]] || draft[f.k];
+              if (f.members) return <Members key={f.k} field={f} value={value} onChange={(v) => set(f.k, v)} />;
               if (f.check) return <label key={f.k} className="admin-check"><input type="checkbox" checked={!!value} onChange={(e) => set(f.k, e.target.checked)} /> {f.label}</label>;
               return (
                 <div key={f.k} className={`form-group${f.full ? ' is-full' : ''}`}>

@@ -43,7 +43,10 @@ const Certificate = ({ c }) => {
 };
 
 const Patents = ({ settings }) => {
-  const listed = settings.patentListings.filter((p) => filled(p.title));
+  // Only what visitors see goes to the browser; older saved prices and numbers stay in the admin data.
+  const listed = settings.patentListings.filter((p) => filled(p.title)).map(({ title, field, type, status, arrangement, members }) => ({
+    title, field, type, status, arrangement, members: Array.isArray(members) ? members.map((m) => ({ price: m.price, taken: Boolean(m.taken) })) : [],
+  }));
   const design = listed.filter((p) => p.type === 'design');
   const utility = listed.filter((p) => p.type !== 'design');
   const certificates = settings.patentCertificates.filter((c) => filled(c.title));

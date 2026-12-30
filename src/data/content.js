@@ -243,6 +243,9 @@ export const DESIGN_AREAS = [
 // Availability values for a listed patent. 'open' and 'sold' are what older saved rows use.
 export const PATENT_STATUS = { available: 'Available', reserved: 'Reserved', processing: 'Under processing', published: 'Published', granted: 'Granted', closed: 'Closed' };
 export const patentStatus = (s) => (s === 'sold' ? 'closed' : PATENT_STATUS[s] ? s : 'available');
+// A patent's member places: members = [{ price, taken }], first member first.
+export const openPlaces = (row) => (row.members || []).flatMap((m, i) => (m.taken ? [] : [i + 1]));
+export const ordinal = (n) => `${n}${[11, 12, 13].includes(n % 100) ? 'th' : { 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'}`;
 
 export const PATENT_STEPS = [
   ['Idea and NDA', 'Confidential discussion'],

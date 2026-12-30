@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ArrowDown, ArrowUp, ExternalLink, Eye, EyeOff, GripVertical, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import { openPlaces } from '../../data/content';
 import RowEditor from './RowEditor';
 import { LISTS } from './lists';
 import { saveSections } from './save';
@@ -93,13 +94,14 @@ export default function ListManager({ id, initial }) {
 
   const cell = (row, k) => {
     if (field(k)?.check) return row[k] ? <span className="tag is-brand">Yes</span> : <span className="muted">—</span>;
+    if (field(k)?.members) return row[k]?.length ? `${openPlaces(row).length} of ${row[k].length} open` : <span className="muted">Not set</span>;
     const v = labelOf(row, k);
     if (!v) return <span className="muted">—</span>;
     if (['status', 'indexing', 'label'].includes(k) && field(k).options) return <span className={`tag ${GOOD.includes(raw(row, k)) ? 'is-success' : ''}`}>{v}</span>;
     if (/url$|^link$/i.test(k)) return <span className="tag is-success">Added</span>;
     return <span className="cell-clip" title={v}>{v}</span>;
   };
-  const colLabel = (k) => ({ videoUrl: 'Video', link: 'Demo link', featured: 'Highlighted', price: 'Price', indexing: 'Indexing', field: 'Field', admission: 'Admission' }[k] || field(k).label);
+  const colLabel = (k) => ({ videoUrl: 'Video', link: 'Demo link', featured: 'Highlighted', price: 'Price', indexing: 'Indexing', field: 'Field', admission: 'Admission', members: 'Places' }[k] || field(k).label);
 
   const at = editing === 'new' ? rows.length : editing;
   return (
@@ -149,7 +151,7 @@ export default function ListManager({ id, initial }) {
                       ><GripVertical size={15} aria-hidden="true" />{i + 1}</span>
                     </td>
                     <td className="col-title"><button type="button" className="row-link" onClick={() => setEditing(i)}>{nameOf(row)}</button></td>
-                    {list.cols.map((k) => <td key={k} className={`col-extra${/^(price|fee|status|type|duration|applicationNo|quartile)$/.test(k) ? ' is-tight' : ''}`}>{cell(row, k)}</td>)}
+                    {list.cols.map((k) => <td key={k} className={`col-extra${/^(price|members|fee|status|type|duration|applicationNo|quartile)$/.test(k) ? ' is-tight' : ''}`}>{cell(row, k)}</td>)}
                     {!list.min && <td><button type="button" className={`vis-btn${row.hidden ? '' : ' is-on'}`} disabled={busy} onClick={() => toggle(i)} aria-label={`${row.hidden ? 'Show' : 'Hide'} ${nameOf(row)}`} title={row.hidden ? 'Click to show on the website' : 'Click to hide from the website'}>{row.hidden ? <EyeOff size={14} /> : <Eye size={14} />}<span>{row.hidden ? 'Hidden' : 'Shown'}</span></button></td>}
                     <td className="col-actions">
                       <div>

@@ -12,7 +12,7 @@ const INCLUDES = { k: 'features', label: 'Includes (one per line)', lines: true,
 
 // One entry per editable list. cols: table columns after the title. filter: field for the
 // dropdown above the table. min: rows that must remain (these lists cannot hide rows).
-// Field types: options, lines (array, one per line), tags (array, commas), area, check.
+// Field types: options, lines (array, one per line), tags (array, commas), area, check, members (places with a price).
 export const LISTS = {
   courses: {
     label: 'Course catalogue', icon: 'code', page: '/training', item: 'course', min: 1, cols: ['duration', 'fee', 'admission'],
@@ -91,16 +91,15 @@ export const LISTS = {
     ],
   },
   patentListings: {
-    cols: ['type', 'applicationNo', 'field', 'price', 'status'], filter: 'status',
+    cols: ['type', 'field', 'members', 'status'], filter: 'status',
     label: 'Patent listings', icon: 'lightbulb', page: '/patents', item: 'patent or design',
-    help: 'Utility patents and designs on the Patents page. Use real application details and verified ownership or licensing information only.',
+    help: 'Utility patents and designs on the Patents page. Visitors click a patent to see its member places. Use real patents and verified ownership or licensing information only.',
     fields: [
       { k: 'title', label: 'Title', full: true },
       { k: 'type', label: 'Type', options: opts({ utility: 'Utility patent', design: 'Design' }) }, { k: 'status', label: 'Availability', options: opts(PATENT_STATUS), alias: { open: 'available', sold: 'closed' } },
-      { k: 'applicationNo', label: 'Application number' }, { k: 'field', label: 'Field / product category' },
+      { k: 'field', label: 'Field / product category' },
       { k: 'arrangement', label: 'What is offered', options: [{ value: '', label: 'Not stated' }, ...same(['Licensing', 'Assignment', 'Co-inventorship (genuine contribution)', 'New independent application'])] },
-      { k: 'price', label: 'Total price', ph: '₹ 45,000', hint: 'Empty shows “On request”.' },
-      { k: 'serviceFee', label: 'Professional fee' }, { k: 'govFee', label: 'Government fee' }, { k: 'gst', label: 'GST' }, { k: 'otherFee', label: 'Other charges' },
+      { k: 'members', label: 'Member places and prices', members: true, max: 10, full: true, hint: 'Untick “Available” when a place is filled. An empty price shows “On request”.' },
     ],
   },
   patentFees: {
