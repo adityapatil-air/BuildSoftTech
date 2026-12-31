@@ -93,7 +93,7 @@ export const LISTS = {
   patentListings: {
     cols: ['type', 'field', 'members', 'status'], filter: 'status',
     label: 'Patent listings', icon: 'lightbulb', page: '/patents', item: 'patent or design',
-    help: 'Utility patents and designs on the Patents page. Visitors click a patent to see its member places. Use real patents and verified ownership or licensing information only.',
+    help: 'Utility patents and designs on the Patents page. For a design, set Type to Design: it appears in the design table. Visitors click a patent to see its member places. Use real patents and verified ownership or licensing information only.',
     fields: [
       { k: 'title', label: 'Title', full: true },
       { k: 'type', label: 'Type', options: opts({ utility: 'Utility patent', design: 'Design' }) }, { k: 'status', label: 'Availability', options: opts(PATENT_STATUS), alias: { open: 'available', sold: 'closed' } },

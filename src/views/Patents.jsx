@@ -91,9 +91,7 @@ const Patents = ({ settings }) => {
           </div>
         </div>
         <h3 className="mb-5 mt-14 font-display text-2xl font-semibold tracking-tight">Available design registration opportunities</h3>
-        {design.length > 0 ? <PatentInventory rows={design} kind="design" /> : (
-          <p className="rounded-xl border border-border bg-card p-6 leading-relaxed text-muted-foreground">No designs are listed right now. <a href="/patents?type=Design#enquiry" className="font-semibold text-primary underline underline-offset-2">Tell us about your product</a> to register a new design.</p>
-        )}
+        <PatentInventory rows={design} kind="design" />
       </Section>
 
       <Section id="process">

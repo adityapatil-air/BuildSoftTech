@@ -42,10 +42,10 @@ const Research = ({ settings }) => {
           <div>
             <Eyebrow tone="accent">Our publication initiative · Peer-reviewed</Eyebrow>
             <H2 className="mt-2">Publish Your Research in IJEPA</H2>
-            <p className="mt-3 font-display text-xl font-semibold">{IJEPA.fullName} (IJEPA)</p>
+            <p className="no-justify mt-3 font-display text-xl font-semibold">{IJEPA.fullName} (IJEPA)</p>
             <p className="mt-4 leading-relaxed text-muted-foreground">IJEPA is an open-access, peer-reviewed international journal providing a platform for students, research scholars, faculty members and academicians to publish original research and innovative applications.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <ButtonLink href={IJEPA.url} variant="accent">Submit Your Research Paper ↗</ButtonLink>
+              <ButtonLink href={IJEPA.submitUrl} variant="accent">Submit Your Research Paper ↗</ButtonLink>
               <ButtonLink href={ask('Conference proceedings publication')}>Submit Conference Proposal</ButtonLink>
               <ButtonLink href={IJEPA.url} variant="outline">Visit IJEPA Website ↗</ButtonLink>
             </div>
@@ -107,26 +107,20 @@ const Research = ({ settings }) => {
       <Section id="opportunities" tone="secondary">
         <SectionHead title="Scopus-Indexed Journals – Publication Opportunities" text="Every journal is listed only after its indexing is checked, with the date of that check." />
         <div className="mt-8">
-          {journals.length > 0 ? (
-            <Table
-              minWidth={1180}
-              head={['Journal', 'Subject area', 'Publisher', 'Quartile', 'Indexing status', 'First decision', 'Acceptance to publication', 'APC', 'Manuscripts', 'Enquiry']}
-              rows={journals.map((j) => [
-                <span key="n">{strong(j.name)}{j.issn && <span className="mt-0.5 block whitespace-nowrap text-xs text-muted-foreground">ISSN {j.issn}</span>}</span>,
-                dash(j.subject), dash(j.publisher), dash(j.quartile),
-                <span key="i">{dash(j.indexing)}{j.verifiedOn && <span className="mt-0.5 block text-xs text-muted-foreground">Checked {j.verifiedOn}</span>}</span>,
-                dash(j.firstDecision), dash(j.publication), dash(j.apc), dash(j.status), enquire('SCI/Scopus journal publication', j.name),
-              ])}
-            />
-          ) : (
-            <div className="flex flex-col gap-5 rounded-xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-2xl leading-relaxed text-muted-foreground">We are verifying the current list. Send us your topic and we will suggest suitable journals with their status on that day.</p>
-              <ButtonLink href={ask('SCI/Scopus journal publication')} className="shrink-0">Ask for journal options</ButtonLink>
-            </div>
-          )}
+          <Table
+            minWidth={1180}
+            head={['Journal and ISSN', 'Subject area', 'Publisher', 'Quartile', 'Indexing status', 'First decision', 'Acceptance to publication', 'APC', 'Manuscripts', 'Enquiry']}
+            rows={journals.map((j) => [
+              <span key="n">{strong(j.name)}{j.issn && <span className="mt-0.5 block whitespace-nowrap text-xs text-muted-foreground">ISSN {j.issn}</span>}</span>,
+              dash(j.subject), dash(j.publisher), dash(j.quartile),
+              <span key="i">{dash(j.indexing)}{j.verifiedOn && <span className="mt-0.5 block text-xs text-muted-foreground">Checked {j.verifiedOn}</span>}</span>,
+              dash(j.firstDecision), dash(j.publication), dash(j.apc), dash(j.status), enquire('SCI/Scopus journal publication', j.name),
+            ])}
+            empty={<>We are verifying the current list. <a href={ask('SCI/Scopus journal publication')} className="font-semibold text-primary underline underline-offset-2">Send us your topic</a> and we will suggest suitable journals with their status on that day.</>}
+          />
         </div>
         <Note tone="warn" className="mt-8 sm:p-6">
-          <h3 className="font-display text-lg font-semibold tracking-tight">Important publication disclaimer</h3>
+          <h3 className="no-justify font-display text-lg font-semibold tracking-tight">Important publication disclaimer</h3>
           {PUBLICATION_DISCLAIMER.map((t) => <p key={t} className="mt-3">{t}</p>)}
           <p className="mt-3"><a href="https://www.scopus.com/sources" target="_blank" rel="noreferrer" className="font-semibold text-primary underline underline-offset-2">Open the official Scopus Sources list ↗</a></p>
         </Note>
@@ -141,16 +135,13 @@ const Research = ({ settings }) => {
           </div>
           <Photo src="/images/conference.jpg" alt="Audience listening in a conference hall" className="aspect-[4/3]" />
         </div>
-        <h3 className="mb-5 mt-12 font-display text-xl font-semibold tracking-tight">Upcoming conferences</h3>
-        {conferences.length > 0 ? (
-          <Table
-            minWidth={900}
-            head={['Conference', 'Country', 'Dates', 'Mode', 'Publication partner', 'Deadline', 'Enquiry']}
-            rows={conferences.map((c) => [strong(c.name), dash(c.country), dash(c.dates), dash(c.mode), dash(c.partner), dash(c.deadline), enquire(/ieee/i.test(c.partner || c.name) ? 'IEEE conference publication' : 'Scopus conference publication', c.name)])}
-          />
-        ) : (
-          <p className="rounded-xl border border-border bg-card p-6 leading-relaxed text-muted-foreground">Confirmed conferences will be listed here. <a href={ask('IEEE conference publication')} className="font-semibold text-primary underline underline-offset-2">Ask us</a> about current calls in your field.</p>
-        )}
+        <h3 className="mb-5 mt-12 font-display text-xl font-semibold tracking-tight">Upcoming IEEE and Scopus conferences</h3>
+        <Table
+          minWidth={900}
+          head={['Conference', 'Country', 'Dates', 'Mode', 'Publication partner', 'Deadline', 'Enquiry']}
+          rows={conferences.map((c) => [strong(c.name), dash(c.country), dash(c.dates), dash(c.mode), dash(c.partner), dash(c.deadline), enquire(/ieee/i.test(c.partner || c.name) ? 'IEEE conference publication' : 'Scopus conference publication', c.name)])}
+          empty={<>The next confirmed conferences will be announced here. <a href={ask('IEEE conference publication')} className="font-semibold text-primary underline underline-offset-2">Ask us</a> about current calls in your field.</>}
+        />
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Technical sponsorship, paper acceptance or proceedings publication does not guarantee Scopus indexing. BuildSoftTech is not affiliated with IEEE, Springer or any indexing agency.</p>
       </Section>
 

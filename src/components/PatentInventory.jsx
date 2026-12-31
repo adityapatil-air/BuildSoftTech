@@ -69,9 +69,9 @@ const PatentInventory = ({ rows, kind }) => {
           </select>
         </div>
       </div>
-      <p className="mt-4 text-sm text-muted-foreground">Click a {design ? 'design' : 'patent'} to see its member places and prices.</p>
+      {rows.length > 0 && <p className="mt-4 text-sm text-muted-foreground">Click a {design ? 'design' : 'patent'} to see its member places and prices.</p>}
       <div className="mt-3" aria-live="polite">
-        {shown.length === 0 ? <p className="rounded-xl border border-border bg-card px-5 py-8 text-center text-sm text-muted-foreground">Nothing matches. Try another word or availability.</p> : (
+        {rows.length > 0 && shown.length === 0 ? <p className="rounded-xl border border-border bg-card px-5 py-8 text-center text-sm text-muted-foreground">Nothing matches. Try another word or availability.</p> : (
           <div className="paper-card overflow-hidden rounded-xl">
             <table className="w-full border-collapse text-base">
               <thead>
@@ -83,6 +83,7 @@ const PatentInventory = ({ rows, kind }) => {
                 </tr>
               </thead>
               <tbody>
+                {rows.length === 0 && <tr><td colSpan={4} className="no-justify px-4 py-6 text-muted-foreground">New {design ? 'designs' : 'patents'} will be listed here soon.</td></tr>}
                 {shown.map(({ r, i }) => {
                   const open = opened === i;
                   return (

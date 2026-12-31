@@ -18,5 +18,7 @@ export const IJEPA = {
   name: 'IJEPA',
   fullName: 'International Journal of Engineering Practices and Applications',
   url: 'https://ijepa.org',
+  // The author's paper submission form. Visitors who are not signed in to IJEPA sign in or register first.
+  submitUrl: 'https://www.ijepa.org/SubmitForm',
   label: 'ijepa.org',
 };

@@ -303,7 +303,8 @@ export const Note = ({ children, tone = 'default', className }) => (
 );
 
 // Simple data table in the paper style.
-export const Table = ({ head, rows, minWidth = 640 }) => (
+// `empty` is shown under the headings while there are no rows.
+export const Table = ({ head, rows, empty, minWidth = 640 }) => (
   <div className="paper-card overflow-x-auto rounded-xl">
     <table className="w-full border-collapse text-sm" style={{ minWidth }}>
       <thead>
@@ -313,6 +314,7 @@ export const Table = ({ head, rows, minWidth = 640 }) => (
       </thead>
       <tbody className="divide-y divide-border">
         {rows.map((r, i) => <tr key={i} className="align-top">{r.map((c, j) => <td key={j} className="px-4 py-3">{c}</td>)}</tr>)}
+        {rows.length === 0 && empty && <tr><td colSpan={head.length} className="px-4 py-6"><div className="no-justify sticky left-4 w-fit max-w-[calc(100vw-4rem)] text-base leading-relaxed text-muted-foreground">{empty}</div></td></tr>}
       </tbody>
     </table>
   </div>
